@@ -1,5 +1,13 @@
 import type { College, CollegeType, Course, ScholarshipItem, Zone } from '../types/admissions';
+import collegeImages from './collegeImages.json';
 import excelImported from './excelImported.json';
+
+const collegeImageMap = collegeImages as Record<string, string>;
+
+function getFallbackImageForType(type: CollegeType): string {
+  const slug = type.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  return `/colleges/fallback-${slug}.webp`;
+}
 
 /**
  * Agency-configured Tamil Nadu discovery zones directly matching
@@ -319,8 +327,11 @@ export const collegesData: College[] = rawColleges.map((item, idx) => {
   const isAuto = item.name.toLowerCase().includes('autonomous');
   const code = 'code' in item && item.code ? String(item.code) : undefined;
 
+  const id = `col-${idx}-${item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32)}`;
+  const fallbackImageUrl = getFallbackImageForType(type);
+
   return {
-    id: `col-${idx}-${item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32)}`,
+    id,
     tneaCode: code,
     name: item.name,
     shortName: item.name.split('(')[0].trim(),
@@ -349,6 +360,8 @@ export const collegesData: College[] = rawColleges.map((item, idx) => {
     ],
     logoInitials: getInitials(item.name),
     accentHex: accentPalette[idx % accentPalette.length],
+    imageUrl: collegeImageMap[id] || fallbackImageUrl,
+    fallbackImageUrl,
     courses: buildCoursesForType(type, idx),
   };
 });

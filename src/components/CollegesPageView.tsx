@@ -281,54 +281,78 @@ export function CollegesPageView({
                     key={college.id}
                     layout
                     whileHover={{ y: -4 }}
-                    className="group flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-[#0F2239] hover:shadow-xl hover:shadow-slate-900/5"
+                    className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all hover:border-[#0F2239] hover:shadow-xl hover:shadow-slate-900/5"
                   >
                     <div>
-                      {/* Top Badges */}
-                      <div className="flex items-start justify-between gap-3">
+                      {/* Top Campus Image Banner */}
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
+                        <img
+                          src={college.imageUrl || college.fallbackImageUrl || '/hero-bg.jpg'}
+                          alt={`${college.shortName} campus`}
+                          loading="lazy"
+                          onError={(e) => {
+                            const img = e.currentTarget;
+                            const fallback = college.fallbackImageUrl || '/hero-bg.jpg';
+                            if (img.dataset.fallbackApplied) return;
+                            img.dataset.fallbackApplied = '1';
+                            img.src = fallback;
+                          }}
+                          className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        />
+
+                        {/* Subtle readability scrim */}
                         <div
-                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-base font-black text-white shadow-xs bg-[#0F2239]"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F2239]/65 via-transparent to-black/25"
+                          aria-hidden="true"
+                        />
+
+                        {/* Top-Right Floating Badges */}
+                        <div className="absolute top-3 right-3 left-3 flex flex-wrap items-center justify-end gap-1.5">
+                          {college.tneaCode && (
+                            <span className="rounded-full bg-[#0F2239]/90 backdrop-blur-xs px-2.5 py-1 text-[11px] font-bold text-white tabular-nums shadow-xs">
+                              TNEA {college.tneaCode}
+                            </span>
+                          )}
+                          <span className="rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-1 text-[11px] font-bold text-[#0F2239] shadow-xs">
+                            {college.type}
+                          </span>
+                        </div>
+
+                        {/* Bottom-Left Initials Emblem */}
+                        <div
+                          className="absolute bottom-3 left-4 flex h-10 w-10 items-center justify-center rounded-xl border-2 border-white bg-[#0F2239] text-sm font-black text-white shadow-md"
                           aria-hidden="true"
                         >
                           {college.logoInitials}
                         </div>
+                      </div>
 
-                        <div className="flex flex-wrap justify-end gap-1.5">
-                          {college.tneaCode && (
-                            <span className="rounded-full bg-[#0F2239] px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
-                              TNEA {college.tneaCode}
-                            </span>
-                          )}
-                          <span className="rounded-full bg-slate-100 border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700">
-                            {college.type}
+                      {/* Card Body */}
+                      <div className="p-5 sm:p-6 pb-0">
+                        <h3 className="font-display text-lg font-bold leading-snug text-[#0F2239] transition-colors group-hover:text-[#1A365D]">
+                          {college.name}
+                        </h3>
+
+                        <div className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                          <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                          <span className="truncate">{college.location} ({college.district})</span>
+                        </div>
+
+                        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-slate-600">
+                          {college.shortDescription}
+                        </p>
+
+                        {/* Accreditation */}
+                        <div className="mt-3.5 flex flex-wrap gap-1.5">
+                          <span className="inline-flex items-center rounded-md bg-slate-50 border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
+                            {college.accreditation}
                           </span>
                         </div>
-                      </div>
-
-                      {/* College Name & Location */}
-                      <h3 className="font-display mt-4 text-lg font-bold leading-snug text-[#0F2239] transition-colors group-hover:text-[#1A365D]">
-                        {college.name}
-                      </h3>
-
-                      <div className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                        <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                        <span className="truncate">{college.location} ({college.district})</span>
-                      </div>
-
-                      <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600">
-                        {college.shortDescription}
-                      </p>
-
-                      {/* Accreditation */}
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        <span className="inline-flex items-center rounded-md bg-slate-50 border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
-                          {college.accreditation}
-                        </span>
                       </div>
                     </div>
 
                     {/* Card Footer */}
-                    <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                    <div className="mt-5 mx-5 sm:mx-6 mb-5 sm:mb-6 flex items-center justify-between border-t border-slate-100 pt-4">
                       <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600">
                         <BookOpen className="h-4 w-4 text-[#0F2239]" />
                         <span className="tabular-nums">

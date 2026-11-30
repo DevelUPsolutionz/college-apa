@@ -55,6 +55,8 @@ export interface College {
   highlights: string[];
   logoInitials: string;
   accentHex: string;
+  imageUrl?: string;
+  fallbackImageUrl?: string;
   courses: Course[];
 }
 

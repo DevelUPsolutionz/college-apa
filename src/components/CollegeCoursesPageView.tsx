@@ -102,8 +102,26 @@ export function CollegeCoursesPageView({
         </div>
 
         {/* College Header Hero Card */}
-        <div className="mt-6 rounded-3xl border border-slate-200 bg-[#0F2239] p-6 text-white shadow-xl sm:p-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+        <div className="relative mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-[#0F2239] p-6 text-white shadow-xl sm:p-8">
+          {/* Subtle Campus Background Image */}
+          <img
+            src={college.imageUrl || college.fallbackImageUrl || '/hero-bg.jpg'}
+            alt=""
+            aria-hidden="true"
+            onError={(e) => {
+              const img = e.currentTarget;
+              const fallback = college.fallbackImageUrl || '/hero-bg.jpg';
+              if (img.dataset.fallbackApplied) return;
+              img.dataset.fallbackApplied = '1';
+              img.src = fallback;
+            }}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-luminosity"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0F2239] via-[#0F2239]/90 to-[#0F2239]/75"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div className="flex items-start gap-4">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-xl font-black text-[#0F2239] shadow-md bg-white">
                 {college.logoInitials}
