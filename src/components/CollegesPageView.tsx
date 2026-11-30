@@ -318,13 +318,7 @@ export function CollegesPageView({
                           </span>
                         </div>
 
-                        {/* Bottom-Left Initials Emblem */}
-                        <div
-                          className="absolute bottom-3 left-4 flex h-10 w-10 items-center justify-center rounded-xl border-2 border-white bg-[#0F2239] text-sm font-black text-white shadow-md"
-                          aria-hidden="true"
-                        >
-                          {college.logoInitials}
-                        </div>
+
                       </div>
 
                       {/* Card Body */}
