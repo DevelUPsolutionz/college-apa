@@ -85,11 +85,15 @@ export interface AgencyConfig {
   brandName: string;
   brandTagline: string;
   chiefAdvisor?: string;
+  legalEntityName?: string;
+  udyamRegistration?: string;
   phone: string;
   whatsappNumber: string;
   whatsappDisplay: string;
   email: string;
+  officialEmail?: string;
   address: string;
+  pincode?: string;
   officeHours: string;
   socialLinks: {
     instagram: string;

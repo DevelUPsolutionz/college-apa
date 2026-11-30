@@ -10,9 +10,10 @@ import { agencyConfig } from '../data/agencyConfig';
 
 interface ContactFooterProps {
   onNavigate: (sectionId: string) => void;
+  onOpenLegal?: (tab: 'terms' | 'privacy') => void;
 }
 
-export function ContactFooter({ onNavigate }: ContactFooterProps) {
+export function ContactFooter({ onNavigate, onOpenLegal }: ContactFooterProps) {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -168,6 +169,14 @@ export function ContactFooter({ onNavigate }: ContactFooterProps) {
                 Personalized guidance tailored to each student&apos;s individual qualifications,
                 merit cutoff, and career aspirations across all accredited Tamil Nadu institutions.
               </p>
+
+              {/* Govt MSME Trust Badge */}
+              <div className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="font-medium">
+                  MSME Reg: <strong className="text-white">{agencyConfig.udyamRegistration}</strong>
+                </span>
+              </div>
 
               {/* Social Links Row */}
               <div className="mt-6">
@@ -351,12 +360,20 @@ export function ContactFooter({ onNavigate }: ContactFooterProps) {
           </p>
 
           <div className="flex items-center gap-6">
-            <a href="#about" onClick={() => onNavigate('about')} className="hover:text-white transition-colors">
+            <button
+              type="button"
+              onClick={() => onOpenLegal ? onOpenLegal('privacy') : onNavigate('about')}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
               Privacy Policy
-            </a>
-            <a href="#about" onClick={() => onNavigate('about')} className="hover:text-white transition-colors">
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal ? onOpenLegal('terms') : onNavigate('about')}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
               Terms &amp; Condition
-            </a>
+            </button>
           </div>
         </div>
       </div>

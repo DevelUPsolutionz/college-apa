@@ -15,6 +15,7 @@ import { CounsellingGuidanceBanner } from './components/CounsellingGuidanceBanne
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { ScholarshipsSection } from './components/ScholarshipsSection';
+import { TermsAndConditionsModal } from './components/TermsAndConditionsModal';
 import { TneaMasterDirectoryModal } from './components/TneaMasterDirectoryModal';
 import { TopCategoriesSection } from './components/TopCategoriesSection';
 import { ZonesHomeView } from './components/ZonesHomeView';
@@ -29,6 +30,10 @@ export function App() {
   const [selectedZoneId, setSelectedZoneId] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<CollegeType | 'All'>('All');
   const [isTneaDirectoryOpen, setIsTneaDirectoryOpen] = useState(false);
+  const [legalModalState, setLegalModalState] = useState<{
+    isOpen: boolean;
+    tab: 'terms' | 'privacy';
+  }>({ isOpen: false, tab: 'terms' });
   const [activeCollege, setActiveCollege] = useState<College | null>(null);
   const [applicationCollege, setApplicationCollege] = useState<College | null>(null);
   const [applicationCourse, setApplicationCourse] = useState<Course | null>(null);
@@ -226,7 +231,10 @@ export function App() {
         )}
       </main>
 
-      <ContactFooter onNavigate={handleNavigate} />
+      <ContactFooter
+        onNavigate={handleNavigate}
+        onOpenLegal={(tab) => setLegalModalState({ isOpen: true, tab })}
+      />
 
       {/* Floating Action Controls (Bottom Right - Vertically Stacked, Never Overlapping) */}
       <div className="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-50 flex flex-col items-center gap-3">
@@ -277,6 +285,13 @@ export function App() {
         isOpen={isTneaDirectoryOpen}
         onClose={() => setIsTneaDirectoryOpen(false)}
         onApplyForTneaCollege={handleApplyForTneaCollege}
+      />
+
+      {/* Legal & Terms / Privacy Policy Modal */}
+      <TermsAndConditionsModal
+        isOpen={legalModalState.isOpen}
+        initialTab={legalModalState.tab}
+        onClose={() => setLegalModalState((prev) => ({ ...prev, isOpen: false }))}
       />
     </div>
   );

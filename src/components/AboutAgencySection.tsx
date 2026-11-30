@@ -91,10 +91,16 @@ export function AboutAgencySection({
 
           {/* Right Column: Narrative Content & Value Points */}
           <div className="lg:col-span-7">
-            {/* Category Tag */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold tracking-wider text-[#2563EB] uppercase">
-              <Sparkles className="h-3.5 w-3.5 text-[#2563EB]" />
-              <span>About College APA • Founder &amp; Chief Counsellor</span>
+            {/* Category Tag & Govt MSME Badge */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold tracking-wider text-[#2563EB] uppercase">
+                <Sparkles className="h-3.5 w-3.5 text-[#2563EB]" />
+                <span>About College APA • Founder &amp; Chief Counsellor</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                <span>Govt. MSME Reg: {agencyConfig.udyamRegistration}</span>
+              </div>
             </div>
 
             {/* Main Headline */}
