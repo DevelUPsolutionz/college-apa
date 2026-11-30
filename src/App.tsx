@@ -7,6 +7,7 @@ import {
 } from './components/AdmissionEnquirySection';
 import { ApplicationFormPageView } from './components/ApplicationFormPageView';
 import { CampusGallerySection } from './components/CampusGallerySection';
+import { ChooseRightPathSection } from './components/ChooseRightPathSection';
 import { CollegeCoursesPageView } from './components/CollegeCoursesPageView';
 import { CollegesPageView } from './components/CollegesPageView';
 import { ContactFooter } from './components/ContactFooter';
@@ -14,16 +15,20 @@ import { CounsellingGuidanceBanner } from './components/CounsellingGuidanceBanne
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { ScholarshipsSection } from './components/ScholarshipsSection';
+import { TneaMasterDirectoryModal } from './components/TneaMasterDirectoryModal';
+import { TopCategoriesSection } from './components/TopCategoriesSection';
 import { ZonesHomeView } from './components/ZonesHomeView';
 import { agencyConfig } from './data/agencyConfig';
 import { collegesData, tamilNaduZones } from './data/tamilNaduData';
-import type { College, Course } from './types/admissions';
+import type { College, CollegeType, Course } from './types/admissions';
 
 type ActiveView = 'home' | 'colleges' | 'college-details' | 'application';
 
 export function App() {
   const [currentView, setCurrentView] = useState<ActiveView>('home');
   const [selectedZoneId, setSelectedZoneId] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<CollegeType | 'All'>('All');
+  const [isTneaDirectoryOpen, setIsTneaDirectoryOpen] = useState(false);
   const [activeCollege, setActiveCollege] = useState<College | null>(null);
   const [applicationCollege, setApplicationCollege] = useState<College | null>(null);
   const [applicationCourse, setApplicationCourse] = useState<Course | null>(null);
@@ -60,13 +65,31 @@ export function App() {
 
   const handleSelectZone = (zoneId: string) => {
     setSelectedZoneId(zoneId);
+    setSelectedCategory('All');
+    setCurrentView('colleges');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectCategory = (category: CollegeType) => {
+    setSelectedZoneId(null);
+    setSelectedCategory(category);
     setCurrentView('colleges');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleViewAllColleges = () => {
     setSelectedZoneId(null);
+    setSelectedCategory('All');
     setCurrentView('colleges');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleApplyForTneaCollege = (tneaCode: string) => {
+    const matched = collegesData.find((c) => c.tneaCode === tneaCode) ?? null;
+    setApplicationCollege(matched);
+    setApplicationCourse(matched?.courses[0] ?? null);
+    setIsTneaDirectoryOpen(false);
+    setCurrentView('application');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -125,7 +148,20 @@ export function App() {
               onExploreZones={() => scrollToSection('zones')}
             />
 
-            {/* 3rd Section: Tamil Nadu Discovery Zones */}
+            {/* 3rd Section: Top Colleges in Tamil Nadu (All 8 Streams + 426 TNEA Directory) */}
+            <TopCategoriesSection
+              colleges={collegesData}
+              onSelectCategory={handleSelectCategory}
+              onOpenTneaDirectory={() => setIsTneaDirectoryOpen(true)}
+            />
+
+            {/* 4th Section: How to Choose Right Path? */}
+            <ChooseRightPathSection
+              onSelectCategory={handleSelectCategory}
+              onStartApplication={() => handleNavigate('application')}
+            />
+
+            {/* 5th Section: Tamil Nadu Discovery Zones */}
             <ZonesHomeView
               zones={tamilNaduZones}
               colleges={collegesData}
@@ -133,18 +169,18 @@ export function App() {
               onViewAllColleges={handleViewAllColleges}
             />
 
-            {/* 4th Section: Featured Campus & Counselling Event Gallery */}
+            {/* 6th Section: Featured Campus & Counselling Event Gallery */}
             <CampusGallerySection />
 
-            {/* 5th Section: End-to-End Single-Window Guidance Banner (Edura Style with Floating Blue Bar) */}
+            {/* 7th Section: End-to-End Single-Window Guidance Banner (Edura Style with Floating Blue Bar) */}
             <CounsellingGuidanceBanner onEnquire={() => scrollToSection('enquiry')} />
 
-            {/* 6th Section: Government & Merit Scholarships */}
+            {/* 8th Section: Government & Merit Scholarships */}
             <ScholarshipsSection
               onEnquire={() => scrollToSection('enquiry')}
             />
 
-            {/* 7th Section: Admission Enquiry Form */}
+            {/* 9th Section: Admission Enquiry Form */}
             <AdmissionEnquirySection
               colleges={collegesData}
               prefill={enquiryPrefill}
@@ -157,9 +193,12 @@ export function App() {
             zones={tamilNaduZones}
             colleges={collegesData}
             selectedZoneId={selectedZoneId}
+            selectedCategory={selectedCategory}
             onChangeZone={(zoneId) => setSelectedZoneId(zoneId)}
+            onChangeCategory={(category) => setSelectedCategory(category)}
             onSelectCollege={handleSelectCollege}
             onBackToZones={handleBackToZones}
+            onOpenTneaDirectory={() => setIsTneaDirectoryOpen(true)}
           />
         )}
 
@@ -233,6 +272,12 @@ export function App() {
           </svg>
         </a>
       </div>
+      {/* Searchable 426-College TNEA Master Directory Modal */}
+      <TneaMasterDirectoryModal
+        isOpen={isTneaDirectoryOpen}
+        onClose={() => setIsTneaDirectoryOpen(false)}
+        onApplyForTneaCollege={handleApplyForTneaCollege}
+      />
     </div>
   );
 }

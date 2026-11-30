@@ -1012,6 +1012,57 @@ _Kindly review this application and guide me on admission procedure, transparent
             </div>
           </div>
 
+          {/* SECTION 8: PAYMENT PROCESS */}
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
+            <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
+              <ShieldCheck className="h-5 w-5 text-emerald-600" />
+              <h3 className="font-display text-lg font-black text-[#0F2239]">
+                8. Payment Process &amp; Fee Transparency
+              </h3>
+            </div>
+            <p className="mt-3 text-xs text-slate-500">
+              100% transparent fee workflow — zero hidden charges or middleman commissions:
+            </p>
+
+            <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#0F2239] text-xs font-extrabold text-white">
+                  01
+                </span>
+                <h4 className="mt-2.5 text-xs font-extrabold text-[#0F2239]">
+                  Free Counselling &amp; Seat Verification
+                </h4>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+                  Submit this application at zero consultation charge. Dr. B. Ramesh verifies seat availability &amp; scholarship eligibility first.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#1D4ED8] text-xs font-extrabold text-white">
+                  02
+                </span>
+                <h4 className="mt-2.5 text-xs font-extrabold text-[#0F2239]">
+                  Direct Official College Account
+                </h4>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+                  Tuition &amp; admission fees are paid directly to the respective College / University official bank account or DD counter.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-xs font-extrabold text-white">
+                  03
+                </span>
+                <h4 className="mt-2.5 text-xs font-extrabold text-[#0F2239]">
+                  Official Receipt &amp; Scholarship Aid
+                </h4>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+                  Receive instant official college fee receipt plus PMSS, 7.5% Govt Quota &amp; First Graduate concession adjustment.
+                </p>
+              </div>
+            </div>
+          </div>
+
           {/* SUBMIT BUTTON SECTION */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
             <div>

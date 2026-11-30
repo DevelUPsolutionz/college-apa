@@ -17,9 +17,12 @@ interface CollegesPageViewProps {
   zones: Zone[];
   colleges: College[];
   selectedZoneId: string | null;
+  selectedCategory?: CollegeType | 'All';
   onChangeZone: (zoneId: string | null) => void;
+  onChangeCategory?: (category: CollegeType | 'All') => void;
   onSelectCollege: (college: College) => void;
   onBackToZones: () => void;
+  onOpenTneaDirectory?: () => void;
 }
 
 type SortOption = 'recommended' | 'name_asc' | 'courses_desc' | 'established_asc';
@@ -32,19 +35,30 @@ const collegeTypes: Array<CollegeType | 'All'> = [
   'Law',
   'Agriculture',
   'Architecture',
+  'Arts & Science',
+  'Diploma',
+  'MBA & MCA',
 ];
 
 export function CollegesPageView({
   zones,
   colleges,
   selectedZoneId,
+  selectedCategory,
   onChangeZone,
+  onChangeCategory,
   onSelectCollege,
   onBackToZones,
+  onOpenTneaDirectory,
 }: CollegesPageViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDistrict, setSelectedDistrict] = useState<string>('All');
-  const [selectedType, setSelectedType] = useState<CollegeType | 'All'>('All');
+  const [internalType, setInternalType] = useState<CollegeType | 'All'>('All');
+  const selectedType = selectedCategory !== undefined ? selectedCategory : internalType;
+  const setSelectedType = (val: CollegeType | 'All') => {
+    setInternalType(val);
+    onChangeCategory?.(val);
+  };
   const [sortBy, setSortBy] = useState<SortOption>('recommended');
   const [visibleLimit, setVisibleLimit] = useState<number>(18);
 
@@ -170,13 +184,24 @@ export function CollegesPageView({
               </p>
             </div>
 
-            <div className="rounded-2xl bg-[#0F2239] p-4 text-center text-white shrink-0 shadow-xs">
-              <span className="block text-2xl font-black tabular-nums">
-                {filteredColleges.length}
-              </span>
-              <span className="block text-xs font-semibold text-slate-300">
-                Institutions Found
-              </span>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              {onOpenTneaDirectory && (
+                <button
+                  type="button"
+                  onClick={onOpenTneaDirectory}
+                  className="rounded-xl border border-[#2563EB]/30 bg-blue-50 px-4 py-3 text-xs font-bold text-[#1D4ED8] hover:bg-blue-100 transition-colors"
+                >
+                  Search 426 TNEA Codes →
+                </button>
+              )}
+              <div className="rounded-2xl bg-[#0F2239] p-4 text-center text-white shrink-0 shadow-xs">
+                <span className="block text-2xl font-black tabular-nums">
+                  {filteredColleges.length}
+                </span>
+                <span className="block text-xs font-semibold text-slate-300">
+                  Institutions Found
+                </span>
+              </div>
             </div>
           </div>
 

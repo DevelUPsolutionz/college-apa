@@ -5,6 +5,8 @@ import excelImported from './excelImported.json';
 const collegeImageMap = collegeImages as Record<string, string>;
 
 function getFallbackImageForType(type: CollegeType): string {
+  if (type === 'Diploma') return '/colleges/fallback-engineering.webp';
+  if (type === 'MBA & MCA') return '/colleges/fallback-deemed-private-university.webp';
   const slug = type.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   return `/colleges/fallback-${slug}.webp`;
 }
@@ -292,6 +294,83 @@ function buildCoursesForType(type: CollegeType, seedIndex: number): Course[] {
     ];
   }
 
+  if (type === 'Arts & Science') {
+    return artsCourses.map((name, idx) => ({
+      id: `arts-${seedIndex}-${idx}`,
+      name,
+      degree: name.startsWith('B.Com')
+        ? 'B.Com / B.Com CA'
+        : name.startsWith('BBA')
+          ? 'BBA'
+          : name === 'BCA'
+            ? 'BCA'
+            : 'B.Sc.',
+      department: 'Arts, Science & Management',
+      durationYears: 3,
+      durationLabel: '3 Years (6 Semesters)',
+      eligibility: '10+2 Any Stream / Relevant Subject',
+      feeStructure: {
+        tuitionFees: { amount: 32000 + tuitionOffset + idx * 1500, period: 'per_semester' },
+        semesterFees: { amount: 4500, period: 'per_semester', note: 'Lab, library & university exam' },
+        admissionFees: { amount: 8500, period: 'one_time' },
+        otherFees: { amount: 6500, period: 'per_year', label: 'Skill & Placement Training' },
+        hostelFees: { amount: 70000, period: 'per_year' },
+      },
+    }));
+  }
+
+  if (type === 'Diploma') {
+    const diplomaStreams = [
+      'Diploma in Computer Engineering (DCE)',
+      'Diploma in Mechanical Engineering (DME)',
+      'Diploma in Electrical & Electronics Engineering (DEEE)',
+      'Diploma in Electronics & Communication Engineering (DECE)',
+      'Diploma in Civil Engineering (DCE)',
+      'Diploma in Automobile Engineering (DAE)',
+    ];
+    return diplomaStreams.map((name, idx) => ({
+      id: `dip-${seedIndex}-${idx}`,
+      name,
+      degree: 'Diploma (DOTE)',
+      department: 'Polytechnic & Technical Education',
+      durationYears: 3,
+      durationLabel: '3 Years (6 Semesters)',
+      eligibility: '10th Pass (SSLC) or 12th Lateral Entry (2 Years)',
+      feeStructure: {
+        tuitionFees: { amount: 22000 + tuitionOffset, period: 'per_year' },
+        semesterFees: { amount: 3500, period: 'per_semester', note: 'Workshop & DOTE exam' },
+        admissionFees: { amount: 5000, period: 'one_time' },
+        otherFees: { amount: 5000, period: 'per_year', label: 'Workshop Uniform & Tools' },
+        hostelFees: { amount: 62000, period: 'per_year' },
+      },
+    }));
+  }
+
+  if (type === 'MBA & MCA') {
+    const pgStreams = [
+      'MBA — Master of Business Administration (Finance / HR / Marketing)',
+      'MBA — Logistics & Supply Chain Management',
+      'MBA — Business Analytics & Systems',
+      'MCA — Master of Computer Applications (AI & Cloud)',
+    ];
+    return pgStreams.map((name, idx) => ({
+      id: `pg-${seedIndex}-${idx}`,
+      name,
+      degree: name.startsWith('MCA') ? 'MCA (2 Years)' : 'MBA (2 Years)',
+      department: name.startsWith('MCA') ? 'Computer Applications' : 'Management Studies',
+      durationYears: 2,
+      durationLabel: '2 Years (4 Semesters)',
+      eligibility: 'Any Recognized Bachelor Degree (Min. 50%) + TANCET / MAT / CAT',
+      feeStructure: {
+        tuitionFees: { amount: 68000 + tuitionOffset + idx * 4000, period: 'per_semester' },
+        semesterFees: { amount: 7500, period: 'per_semester', note: 'Case lab & placement cell' },
+        admissionFees: { amount: 15000, period: 'one_time' },
+        otherFees: { amount: 12000, period: 'per_year', label: 'Corporate Immersion & Certification' },
+        hostelFees: { amount: 85000, period: 'per_year' },
+      },
+    }));
+  }
+
   // Architecture
   return [
     {
@@ -315,12 +394,143 @@ function buildCoursesForType(type: CollegeType, seedIndex: number): Course[] {
 
 const accentPalette = ['#0B1F3A', '#0D9488', '#1D4ED8', '#0F766E', '#0369A1'];
 
+const extraCategoryColleges = [
+  // Arts & Science Colleges
+  {
+    name: 'Loyola College (Autonomous)',
+    location: 'Nungambakkam, Chennai-600034',
+    district: 'Chennai',
+    zoneId: 'chennai',
+    type: 'Arts & Science',
+  },
+  {
+    name: 'PSG College of Arts & Science (Autonomous)',
+    location: 'Civil Aerodrome Post, Coimbatore-641014',
+    district: 'Coimbatore',
+    zoneId: 'coimbatore',
+    type: 'Arts & Science',
+  },
+  {
+    name: 'Sri Krishna Arts and Science College (Autonomous)',
+    location: 'Kuniamuthur, Coimbatore-641008',
+    district: 'Coimbatore',
+    zoneId: 'coimbatore',
+    type: 'Arts & Science',
+  },
+  {
+    name: "St. Joseph's College (Autonomous)",
+    location: 'Chatram Bus Stand, Tiruchirappalli-620002',
+    district: 'Tiruchirappalli',
+    zoneId: 'trichy-perambalur-ariyalur',
+    type: 'Arts & Science',
+  },
+  {
+    name: 'Kongu Arts and Science College (Autonomous)',
+    location: 'Nanjanapuram, Erode-638107',
+    district: 'Erode',
+    zoneId: 'coimbatore',
+    type: 'Arts & Science',
+  },
+  {
+    name: 'AVVM Sri Pushpam College (Autonomous)',
+    location: 'Poondi, Thanjavur-613503',
+    district: 'Thanjavur',
+    zoneId: 'thanjavur-nagapattinam',
+    type: 'Arts & Science',
+  },
+  // Diploma Colleges
+  {
+    name: 'PSG Polytechnic College (Autonomous)',
+    location: 'Peelamedu, Coimbatore-641004',
+    district: 'Coimbatore',
+    zoneId: 'coimbatore',
+    type: 'Diploma',
+  },
+  {
+    name: 'Central Polytechnic College',
+    location: 'Taramani, Chennai-600113',
+    district: 'Chennai',
+    zoneId: 'chennai',
+    type: 'Diploma',
+  },
+  {
+    name: 'Thiagarajar Polytechnic College (Autonomous)',
+    location: 'Junction Main Road, Salem-636005',
+    district: 'Salem',
+    zoneId: 'namakkal-salem',
+    type: 'Diploma',
+  },
+  {
+    name: 'Seshasayee Institute of Technology (Autonomous)',
+    location: 'Ariyamangalam, Tiruchirappalli-620010',
+    district: 'Tiruchirappalli',
+    zoneId: 'trichy-perambalur-ariyalur',
+    type: 'Diploma',
+  },
+  {
+    name: 'Valivalam Desikar Polytechnic College',
+    location: 'Palpannaicherry, Nagapattinam-611001',
+    district: 'Nagapattinam',
+    zoneId: 'thanjavur-nagapattinam',
+    type: 'Diploma',
+  },
+  // M.B.A & M.C.A Colleges
+  {
+    name: 'Loyola Institute of Business Administration (LIBA)',
+    location: 'Nungambakkam, Chennai-600034',
+    district: 'Chennai',
+    zoneId: 'chennai',
+    type: 'MBA & MCA',
+  },
+  {
+    name: 'PSG Institute of Management',
+    location: 'Peelamedu, Coimbatore-641004',
+    district: 'Coimbatore',
+    zoneId: 'coimbatore',
+    type: 'MBA & MCA',
+  },
+  {
+    name: 'Bharathidasan Institute of Management (BIM)',
+    location: 'BHEL Campus, Tiruchirappalli-620014',
+    district: 'Tiruchirappalli',
+    zoneId: 'trichy-perambalur-ariyalur',
+    type: 'MBA & MCA',
+  },
+  {
+    name: 'Thiagarajar School of Management (TSM)',
+    location: 'Pamban Swamy Nagar, Thiruparankundram, Madurai-625005',
+    district: 'Madurai',
+    zoneId: 'other-districts',
+    type: 'MBA & MCA',
+  },
+  {
+    name: 'Sona School of Management',
+    location: 'Junction Main Road, Salem-636005',
+    district: 'Salem',
+    zoneId: 'namakkal-salem',
+    type: 'MBA & MCA',
+  },
+];
+
 const rawColleges = [
   ...excelImported.zonalColleges,
   ...excelImported.deemedColleges,
   ...excelImported.paramedicalColleges,
   ...excelImported.lawAgriArchColleges,
+  ...extraCategoryColleges,
 ];
+
+const accreditationByType: Record<CollegeType, string> = {
+  Engineering: 'Anna University Affiliated',
+  'Deemed & Private University': 'UGC Recognized University',
+  'Paramedical & Nursing': 'INC / PCI / TN Medical Univ.',
+  Law: 'BCI Approved',
+  Agriculture: 'TNAU / ICAR Aligned',
+  Architecture: 'COA & NATA Approved',
+  'Arts & Science': 'NAAC Accredited • State Univ.',
+  Diploma: 'DOTE / AICTE Approved',
+  'MBA & MCA': 'AICTE / TANCET Approved',
+};
 
 export const collegesData: College[] = rawColleges.map((item, idx) => {
   const type = item.type as CollegeType;
@@ -340,18 +550,12 @@ export const collegesData: College[] = rawColleges.map((item, idx) => {
     location: item.location,
     type,
     accreditation: isAuto
-      ? 'Autonomous • AICTE / Anna Univ.'
-      : type === 'Deemed & Private University'
-        ? 'UGC Recognized University'
-        : type === 'Paramedical & Nursing'
-          ? 'INC / PCI / TN Medical Univ.'
-          : type === 'Law'
-            ? 'BCI Approved'
-            : type === 'Agriculture'
-              ? 'TNAU / ICAR Aligned'
-              : type === 'Architecture'
-                ? 'COA & NATA Approved'
-                : 'Anna University Affiliated',
+      ? type === 'Arts & Science'
+        ? 'Autonomous • NAAC Accredited'
+        : type === 'Diploma'
+          ? 'Autonomous • DOTE / AICTE'
+          : 'Autonomous • AICTE / Anna Univ.'
+      : accreditationByType[type],
     shortDescription: `${item.name} in ${item.district} offering accredited ${type.toLowerCase()} programmes with College APA admission & scholarship guidance.`,
     highlights: [
       code ? `TNEA Code: ${code}` : `${type} Campus`,

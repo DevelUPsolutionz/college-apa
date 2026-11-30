@@ -11,7 +11,9 @@ export type CollegeType =
   | 'Law'
   | 'Agriculture'
   | 'Architecture'
-  | 'Arts & Science';
+  | 'Arts & Science'
+  | 'Diploma'
+  | 'MBA & MCA';
 
 export interface FeeLineItem {
   amount: number;
