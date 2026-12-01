@@ -15,7 +15,7 @@ import { CounsellingGuidanceBanner } from './components/CounsellingGuidanceBanne
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { ScholarshipsSection } from './components/ScholarshipsSection';
-import { TermsAndConditionsModal } from './components/TermsAndConditionsModal';
+import { LegalPageView } from './components/LegalPageView';
 import { TneaDirectoryPageView } from './components/TneaDirectoryPageView';
 import { TopCategoriesSection } from './components/TopCategoriesSection';
 import { ZonesHomeView } from './components/ZonesHomeView';
@@ -23,16 +23,13 @@ import { agencyConfig } from './data/agencyConfig';
 import { collegesData, tamilNaduZones } from './data/tamilNaduData';
 import type { College, CollegeType, Course } from './types/admissions';
 
-type ActiveView = 'home' | 'colleges' | 'college-details' | 'application' | 'tnea-directory';
+type ActiveView = 'home' | 'colleges' | 'college-details' | 'application' | 'tnea-directory' | 'legal';
 
 export function App() {
   const [currentView, setCurrentView] = useState<ActiveView>('home');
   const [selectedZoneId, setSelectedZoneId] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<CollegeType | 'All'>('All');
-  const [legalModalState, setLegalModalState] = useState<{
-    isOpen: boolean;
-    tab: 'terms' | 'privacy';
-  }>({ isOpen: false, tab: 'terms' });
+  const [legalTab, setLegalTab] = useState<'terms' | 'privacy'>('terms');
   const [activeCollege, setActiveCollege] = useState<College | null>(null);
   const [applicationCollege, setApplicationCollege] = useState<College | null>(null);
   const [applicationCourse, setApplicationCourse] = useState<Course | null>(null);
@@ -265,11 +262,26 @@ export function App() {
             }}
           />
         )}
+
+        {currentView === 'legal' && (
+          <LegalPageView
+            activeTab={legalTab}
+            onChangeTab={setLegalTab}
+            onBack={() => {
+              setCurrentView('home');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
       </main>
 
       <ContactFooter
         onNavigate={handleNavigate}
-        onOpenLegal={(tab) => setLegalModalState({ isOpen: true, tab })}
+        onOpenLegal={(tab) => {
+          setLegalTab(tab);
+          setCurrentView('legal');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
       />
 
       {/* Floating Action Controls (Bottom Right - Vertically Stacked, Never Overlapping) */}
@@ -316,12 +328,6 @@ export function App() {
           </svg>
         </a>
       </div>
-      {/* Legal & Terms / Privacy Policy Modal */}
-      <TermsAndConditionsModal
-        isOpen={legalModalState.isOpen}
-        initialTab={legalModalState.tab}
-        onClose={() => setLegalModalState((prev) => ({ ...prev, isOpen: false }))}
-      />
     </div>
   );
 }
