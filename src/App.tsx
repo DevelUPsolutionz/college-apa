@@ -16,20 +16,19 @@ import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { ScholarshipsSection } from './components/ScholarshipsSection';
 import { TermsAndConditionsModal } from './components/TermsAndConditionsModal';
-import { TneaMasterDirectoryModal } from './components/TneaMasterDirectoryModal';
+import { TneaDirectoryPageView } from './components/TneaDirectoryPageView';
 import { TopCategoriesSection } from './components/TopCategoriesSection';
 import { ZonesHomeView } from './components/ZonesHomeView';
 import { agencyConfig } from './data/agencyConfig';
 import { collegesData, tamilNaduZones } from './data/tamilNaduData';
 import type { College, CollegeType, Course } from './types/admissions';
 
-type ActiveView = 'home' | 'colleges' | 'college-details' | 'application';
+type ActiveView = 'home' | 'colleges' | 'college-details' | 'application' | 'tnea-directory';
 
 export function App() {
   const [currentView, setCurrentView] = useState<ActiveView>('home');
   const [selectedZoneId, setSelectedZoneId] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<CollegeType | 'All'>('All');
-  const [isTneaDirectoryOpen, setIsTneaDirectoryOpen] = useState(false);
   const [legalModalState, setLegalModalState] = useState<{
     isOpen: boolean;
     tab: 'terms' | 'privacy';
@@ -89,11 +88,37 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleApplyForTneaCollege = (tneaCode: string) => {
-    const matched = collegesData.find((c) => c.tneaCode === tneaCode) ?? null;
-    setApplicationCollege(matched);
-    setApplicationCourse(matched?.courses[0] ?? null);
-    setIsTneaDirectoryOpen(false);
+  const handleOpenTneaDirectory = () => {
+    setCurrentView('tnea-directory');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleApplyForTneaCollege = (tneaCode: string, collegeName: string) => {
+    const matched = collegesData.find((c) => c.tneaCode === tneaCode);
+    if (matched) {
+      setApplicationCollege(matched);
+      setApplicationCourse(matched.courses[0] ?? null);
+    } else {
+      const sampleEngg = collegesData.find((c) => c.type === 'Engineering');
+      const syntheticCollege: College = {
+        id: `tnea-${tneaCode}`,
+        tneaCode,
+        name: collegeName,
+        shortName: collegeName.split(',')[0].trim(),
+        zoneId: tamilNaduZones[0]?.id || 'chennai',
+        district: 'Tamil Nadu',
+        location: collegeName,
+        type: 'Engineering',
+        accreditation: 'AICTE / Anna University Affiliated',
+        shortDescription: `${collegeName} (TNEA Code: ${tneaCode})`,
+        highlights: [`TNEA Code: ${tneaCode}`, 'Engineering Counselling'],
+        logoInitials: 'TN',
+        accentHex: '#0F2239',
+        courses: sampleEngg?.courses || [],
+      };
+      setApplicationCollege(syntheticCollege);
+      setApplicationCourse(syntheticCollege.courses[0] ?? null);
+    }
     setCurrentView('application');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -157,7 +182,7 @@ export function App() {
             <TopCategoriesSection
               colleges={collegesData}
               onSelectCategory={handleSelectCategory}
-              onOpenTneaDirectory={() => setIsTneaDirectoryOpen(true)}
+              onOpenTneaDirectory={handleOpenTneaDirectory}
             />
 
             {/* 4th Section: How to Choose Right Path? */}
@@ -203,7 +228,18 @@ export function App() {
             onChangeCategory={(category) => setSelectedCategory(category)}
             onSelectCollege={handleSelectCollege}
             onBackToZones={handleBackToZones}
-            onOpenTneaDirectory={() => setIsTneaDirectoryOpen(true)}
+            onOpenTneaDirectory={handleOpenTneaDirectory}
+          />
+        )}
+
+        {currentView === 'tnea-directory' && (
+          <TneaDirectoryPageView
+            onBack={() => {
+              setCurrentView('home');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onBrowsePartnerColleges={handleViewAllColleges}
+            onApplyForTneaCollege={handleApplyForTneaCollege}
           />
         )}
 
@@ -280,13 +316,6 @@ export function App() {
           </svg>
         </a>
       </div>
-      {/* Searchable 426-College TNEA Master Directory Modal */}
-      <TneaMasterDirectoryModal
-        isOpen={isTneaDirectoryOpen}
-        onClose={() => setIsTneaDirectoryOpen(false)}
-        onApplyForTneaCollege={handleApplyForTneaCollege}
-      />
-
       {/* Legal & Terms / Privacy Policy Modal */}
       <TermsAndConditionsModal
         isOpen={legalModalState.isOpen}

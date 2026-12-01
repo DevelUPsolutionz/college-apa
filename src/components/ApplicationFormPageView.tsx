@@ -40,15 +40,22 @@ export function ApplicationFormPageView({
     initialCourse?.id || ''
   );
 
+  const allSelectableColleges = useMemo(() => {
+    if (initialCollege && !collegesData.some((c) => c.id === initialCollege.id)) {
+      return [initialCollege, ...collegesData];
+    }
+    return collegesData;
+  }, [initialCollege]);
+
   // Filter colleges based on chosen zone (or show all if no zone is chosen yet)
   const filteredColleges = useMemo(() => {
-    if (!selectedZoneId) return collegesData;
-    return collegesData.filter((c) => c.zoneId === selectedZoneId);
-  }, [selectedZoneId]);
+    if (!selectedZoneId) return allSelectableColleges;
+    return allSelectableColleges.filter((c) => c.zoneId === selectedZoneId);
+  }, [allSelectableColleges, selectedZoneId]);
 
   const selectedCollege = useMemo(
-    () => collegesData.find((c) => c.id === selectedCollegeId) || null,
-    [selectedCollegeId]
+    () => allSelectableColleges.find((c) => c.id === selectedCollegeId) || null,
+    [allSelectableColleges, selectedCollegeId]
   );
 
   const availableCourses = useMemo(
@@ -424,7 +431,7 @@ _Kindly review this application and guide me on admission procedure, transparent
                     setSelectedCollegeId(colId);
                     setSelectedCourseId('');
                     if (colId) {
-                      const col = collegesData.find((c) => c.id === colId);
+                      const col = allSelectableColleges.find((c) => c.id === colId);
                       if (col && col.zoneId) {
                         setSelectedZoneId(col.zoneId);
                       }
