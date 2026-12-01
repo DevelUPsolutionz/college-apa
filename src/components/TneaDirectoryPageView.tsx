@@ -203,7 +203,7 @@ export function TneaDirectoryPageView({
                   >
                     <div className="flex items-start gap-3.5 sm:items-center">
                       <span className="inline-flex min-w-[74px] shrink-0 items-center justify-center rounded-xl bg-[#0F2239] px-3 py-1.5 text-xs font-extrabold text-white tabular-nums shadow-xs">
-                        #{item.code}
+                        {item.code}
                       </span>
                       <p className="text-xs font-semibold leading-relaxed text-[#0F2239] sm:text-sm">
                         {item.name}
