@@ -5,7 +5,6 @@ import {
   ShieldCheck,
   Sparkles,
   ArrowRight,
-  UserCheck,
   Building2,
   FileCheck,
 } from 'lucide-react';
@@ -35,40 +34,16 @@ export function AboutAgencySection({
               {/* Main Photo Frame */}
               <div className="relative overflow-hidden rounded-3xl border-4 border-white bg-slate-100 shadow-2xl shadow-slate-900/10 ring-1 ring-slate-200">
                 <img
-                  src="/gallery/event-4.jpg"
-                  alt="Dr. B. Ramesh conducting student admission counselling"
+                  src="/about-graduation.webp"
+                  alt="Graduating college students celebrating academic success"
                   className="h-[420px] w-full object-cover object-center sm:h-[480px]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071322]/80 via-transparent to-black/10" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071322]/40 via-transparent to-black/10" />
 
                 {/* Top Badge */}
                 <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-[#0F2239] shadow-md backdrop-blur-xs">
                   <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
                   <span>100% Genuine Guidance</span>
-                </div>
-
-                {/* Bottom Overlay Card inside Image */}
-                <div className="absolute right-4 bottom-4 left-4 rounded-2xl bg-[#071322]/90 p-4 text-white backdrop-blur-md border border-white/10">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#2563EB] text-white">
-                      <UserCheck className="h-6 w-6" />
-                    </div>
-                    <div>
-                      <h4 className="font-display text-sm font-bold text-white">
-                        {agencyConfig.chiefAdvisor}
-                      </h4>
-                      <p className="text-xs text-slate-300">
-                        Founder &amp; Chief Counsellor • College APA
-                      </p>
-                    </div>
-                  </div>
-                  <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-xs text-slate-300">
-                    <span className="flex items-center gap-1.5 font-medium">
-                      <Phone className="h-3.5 w-3.5 text-[#2563EB]" />
-                      {agencyConfig.phone}
-                    </span>
-                    <span className="font-semibold text-emerald-400">Available Daily</span>
-                  </div>
                 </div>
               </div>
 
@@ -79,7 +54,7 @@ export function AboutAgencySection({
                 </div>
                 <div>
                   <p className="font-display text-base sm:text-xl font-extrabold text-[#0F2239]">
-                    5+ Years
+                    11+ Years
                   </p>
                   <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wide">
                     Admission Advisory
@@ -93,9 +68,11 @@ export function AboutAgencySection({
           <div className="lg:col-span-7">
             {/* Category Tag & Govt MSME Badge */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold tracking-wider text-[#2563EB] uppercase">
-                <Sparkles className="h-3.5 w-3.5 text-[#2563EB]" />
-                <span>About College APA • Founder &amp; Chief Counsellor</span>
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold tracking-wide text-[#2563EB]">
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
+                <span>
+                  Dr. B. Ramesh, MBA, M.Com, M.Phil, Ph.D • Former Assistant Professor (Management Studies) • Chief Counsellor
+                </span>
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
