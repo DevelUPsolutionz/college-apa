@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, MapPin, Menu, Phone, PhoneCall, X } from 'lucide-react';
+import { Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { agencyConfig } from '../data/agencyConfig';
 
 interface NavbarProps {
@@ -9,9 +9,10 @@ interface NavbarProps {
 const navLinks = [
   { label: 'Home', target: 'home' },
   { label: 'About Us', target: 'about' },
-  { label: 'Tamil Nadu Zones', target: 'zones' },
+  { label: 'Courses offered by Top Colleges', target: 'categories' },
+  { label: 'Top Colleges in Tamilnadu', target: 'zones' },
+  { label: 'Scholarship', target: 'scholarships' },
   { label: 'Gallery', target: 'gallery' },
-  { label: 'Scholarships', target: 'scholarships' },
   { label: 'Contact', target: 'contact' },
 ];
 
@@ -110,30 +111,18 @@ export function Navbar({ onNavigate }: NavbarProps) {
           </button>
 
           {/* Desktop Links */}
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Primary Navigation">
+          <nav className="hidden items-center gap-5 lg:gap-7 md:flex" aria-label="Primary Navigation">
             {navLinks.map((item) => (
               <button
                 key={item.target}
                 type="button"
                 onClick={() => handleLinkClick(item.target)}
-                className="text-sm font-semibold text-slate-700 transition-colors hover:text-[#1D4ED8]"
+                className="text-sm font-semibold text-slate-700 transition-colors hover:text-[#1D4ED8] whitespace-nowrap"
               >
                 {item.label}
               </button>
             ))}
           </nav>
-
-          {/* Edura Primary CTA Button ("APPLY NOW ->" in bright blue) */}
-          <div className="hidden items-center gap-3 md:flex">
-            <button
-              type="button"
-              onClick={() => handleLinkClick('application')}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#1D4ED8]"
-            >
-              <PhoneCall className="h-4 w-4" />
-              APPLY NOW &rarr;
-            </button>
-          </div>
 
           {/* Mobile Menu Button - 44px standard accessible touch target */}
           <button
@@ -162,25 +151,6 @@ export function Navbar({ onNavigate }: NavbarProps) {
                 {item.label}
               </button>
             ))}
-            
-            <div className="mt-3 pt-3 border-t border-slate-100 flex flex-col gap-2">
-              <button
-                type="button"
-                onClick={() => handleLinkClick('application')}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-3 text-sm font-bold text-white shadow-md shadow-blue-600/20 active:scale-95 transition-all"
-              >
-                <PhoneCall className="h-4 w-4" />
-                APPLY NOW &rarr;
-              </button>
-
-              <a
-                href={`tel:${agencyConfig.phone.replace(/\s+/g, '')}`}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors"
-              >
-                <Phone className="h-3.5 w-3.5 text-[#1D4ED8]" />
-                <span>Call Chief Counsellor: {agencyConfig.phone}</span>
-              </a>
-            </div>
           </div>
         </div>
       )}
