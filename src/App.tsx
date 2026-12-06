@@ -226,6 +226,7 @@ export function App() {
             onChangeZone={(zoneId) => setSelectedZoneId(zoneId)}
             onChangeCategory={(category) => setSelectedCategory(category)}
             onSelectCollege={handleSelectCollege}
+            onApplyCollege={(college) => handleEnquireCourse(college, college.courses[0])}
             onBackToZones={handleBackToZones}
             onOpenTneaDirectory={handleOpenTneaDirectory}
           />

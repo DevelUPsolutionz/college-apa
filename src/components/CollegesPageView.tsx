@@ -3,14 +3,15 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowUpDown,
-  BookOpen,
   Building2,
   Filter,
   GraduationCap,
   MapPin,
+  MessageCircle,
   RotateCcw,
   Search,
 } from 'lucide-react';
+import { agencyConfig } from '../data/agencyConfig';
 import type { College, CollegeType, Zone } from '../types/admissions';
 
 interface CollegesPageViewProps {
@@ -21,6 +22,7 @@ interface CollegesPageViewProps {
   onChangeZone: (zoneId: string | null) => void;
   onChangeCategory?: (category: CollegeType | 'All') => void;
   onSelectCollege: (college: College) => void;
+  onApplyCollege?: (college: College) => void;
   onBackToZones: () => void;
   onOpenTneaDirectory?: () => void;
 }
@@ -48,6 +50,7 @@ export function CollegesPageView({
   onChangeZone,
   onChangeCategory,
   onSelectCollege,
+  onApplyCollege,
   onBackToZones,
 }: CollegesPageViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
@@ -357,19 +360,24 @@ export function CollegesPageView({
 
                     {/* Card Footer */}
                     <div className="mt-5 mx-5 sm:mx-6 mb-5 sm:mb-6 flex items-center justify-between border-t border-slate-100 pt-4">
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600">
-                        <BookOpen className="h-4 w-4 text-[#0F2239]" />
-                        <span className="tabular-nums">
-                          {college.courses.length} {college.courses.length === 1 ? 'Course' : 'Courses'}
-                        </span>
-                      </div>
+                      <a
+                        href={`https://wa.me/${agencyConfig.whatsappNumber}?text=${encodeURIComponent(
+                          `Hello Dr. B. Ramesh (College APA),\nI would like to know more details about admission, courses, and fee structure.\n\nName: \nMobile Number: \nCollege: ${college.name} (${college.district})\nCourse: `
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 transition-colors"
+                      >
+                        <MessageCircle className="h-4 w-4 text-[#25D366]" />
+                        <span>Know More</span>
+                      </a>
 
                       <button
                         type="button"
-                        onClick={() => onSelectCollege(college)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F2239] px-4 py-2 text-xs font-bold text-white shadow-xs transition-all hover:bg-[#1A365D]"
+                        onClick={() => (onApplyCollege ? onApplyCollege(college) : onSelectCollege(college))}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-bold text-white shadow-xs transition-all hover:bg-[#1D4ED8]"
                       >
-                        View Courses &rarr;
+                        Apply Now &rarr;
                       </button>
                     </div>
                   </motion.article>
