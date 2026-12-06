@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, PhoneCall, Sparkles } from 'lucide-react';
-import { currentAcademicYear } from '../utils/academicYear';
+import { CheckCircle2, Sparkles } from 'lucide-react';
 
 interface HeroSectionProps {
   totalColleges: number;
@@ -12,8 +11,6 @@ interface HeroSectionProps {
 export function HeroSection({
   totalColleges,
   totalCourses,
-  onExploreZones,
-  onTalkToExpert,
 }: HeroSectionProps) {
   return (
     <section
@@ -96,18 +93,8 @@ export function HeroSection({
             transition={{ duration: 0.55 }}
             className="lg:col-span-7"
           >
-            {/* Pill Badge matching Edura ("35% OFF" style) - Dynamic for all future years */}
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <span className="rounded-full bg-[#2563EB] px-3.5 py-1 text-xs font-black tracking-wider text-white uppercase shadow-sm shrink-0">
-                {currentAcademicYear.badgeLabel}
-              </span>
-              <span className="text-xs font-bold tracking-widest text-slate-300 uppercase">
-                DIRECT COUNSELLING WITH DR. B. RAMESH
-              </span>
-            </div>
-
             {/* Giant Headline: Fluid typography perfectly scaled across 320px up to 4K displays */}
-            <h1 className="font-display mt-6 text-3xl sm:text-4xl md:text-5xl lg:text-[3.6rem] xl:text-[3.9rem] font-extrabold tracking-tight leading-[1.18] sm:leading-[1.12]">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.6rem] xl:text-[3.9rem] font-extrabold tracking-tight leading-[1.18] sm:leading-[1.12]">
               Find the Right College.{' '}
               <br className="hidden sm:inline" />
               Build the Right{' '}
@@ -115,31 +102,10 @@ export function HeroSection({
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Explore 180+ verified Engineering, Deemed Universities, Paramedical,
+              Explore 400+ verified Engineering, Deemed Universities, Paramedical,
               Law, and Agriculture colleges across Tamil Nadu. Compare transparent
               fee structures zone-wise, claim government scholarships, and secure your seat.
             </p>
-
-            {/* Primary Blue Button matching Edura "GET STARTED ->" */}
-            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-              <button
-                type="button"
-                onClick={onExploreZones}
-                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#2563EB] px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-900/40 transition-all hover:bg-[#1D4ED8] hover:shadow-xl hover:translate-y-[-1px]"
-              >
-                GET STARTED
-                <ArrowRight className="h-4 w-4" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onTalkToExpert}
-                className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/25 bg-white/10 px-6 py-4 text-sm font-bold text-white backdrop-blur-xs transition-all hover:bg-white/20 hover:border-white/40"
-              >
-                <PhoneCall className="h-4 w-4 text-[#60A5FA]" />
-                Talk to Dr. B. Ramesh
-              </button>
-            </div>
 
             {/* Quick trust metrics */}
             <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/15 pt-6 text-xs text-slate-300 font-semibold">
