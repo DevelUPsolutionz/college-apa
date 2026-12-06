@@ -1,10 +1,8 @@
 import {
   Award,
   CheckCircle2,
-  Phone,
   ShieldCheck,
   Sparkles,
-  ArrowRight,
   Building2,
   FileCheck,
 } from 'lucide-react';
@@ -14,9 +12,7 @@ interface AboutAgencySectionProps {
   onExploreZones?: () => void;
 }
 
-export function AboutAgencySection({
-  onExploreZones,
-}: AboutAgencySectionProps) {
+export function AboutAgencySection(_props: AboutAgencySectionProps) {
   return (
     <section
       id="about"
@@ -135,7 +131,7 @@ export function AboutAgencySection({
                     11+ Years of Experience
                   </h4>
                   <p className="mt-0.5 text-xs text-slate-600">
-                    Over a decade of trusted academic advisory and admission counselling.
+                    Over a decade of guiding students on the right career path with trusted admission counselling.
                   </p>
                 </div>
               </div>
@@ -163,32 +159,10 @@ export function AboutAgencySection({
                     Our Partnered Locations
                   </h4>
                   <p className="mt-0.5 text-xs text-slate-600">
-                    Covering Chennai, Coimbatore, Trichy, Salem, Namakkal, Thanjavur, Nagapattinam, Madurai, Erode, Vellore, Tirunelveli &amp; all Tamil Nadu zones.
+                    Main Office in Kumbakonam (Thanjavur DT) — serving Chennai, Coimbatore, Trichy, Salem, Namakkal, Nagapattinam, Madurai, Erode, Vellore, Tirunelveli &amp; all Tamil Nadu zones.
                   </p>
                 </div>
               </div>
-            </div>
-
-            {/* CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              {onExploreZones && (
-                <button
-                  type="button"
-                  onClick={onExploreZones}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition-all hover:bg-[#1D4ED8] hover:shadow-lg"
-                >
-                  <span>Explore Tamil Nadu Zones</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              )}
-
-              <a
-                href={`tel:${agencyConfig.phone}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-bold text-[#0F2239] shadow-xs transition-colors hover:border-slate-400 hover:bg-slate-50"
-              >
-                <Phone className="h-4 w-4 text-[#2563EB]" />
-                <span>Talk to Dr. B. Ramesh</span>
-              </a>
             </div>
           </div>
         </div>
