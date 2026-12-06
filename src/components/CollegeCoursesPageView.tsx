@@ -128,11 +128,6 @@ export function CollegeCoursesPageView({
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  {college.tneaCode && (
-                    <span className="rounded-full bg-white/20 px-3 py-0.5 text-xs font-bold text-white">
-                      TNEA CODE: {college.tneaCode}
-                    </span>
-                  )}
                   <span className="rounded-full bg-white/10 px-3 py-0.5 text-xs font-medium text-slate-300">
                     {college.type}
                   </span>

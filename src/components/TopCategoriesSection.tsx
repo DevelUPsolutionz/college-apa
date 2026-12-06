@@ -15,7 +15,7 @@ import type { College, CollegeType } from '../types/admissions';
 interface TopCategoriesSectionProps {
   colleges: College[];
   onSelectCategory: (category: CollegeType) => void;
-  onOpenTneaDirectory: () => void;
+  onOpenTneaDirectory?: () => void;
 }
 
 interface CategoryCardConfig {
@@ -106,7 +106,6 @@ const categoryCards: CategoryCardConfig[] = [
 export function TopCategoriesSection({
   colleges,
   onSelectCategory,
-  onOpenTneaDirectory,
 }: TopCategoriesSectionProps) {
   return (
     <section
@@ -122,21 +121,12 @@ export function TopCategoriesSection({
               <span>All 8 Academic Streams</span>
             </div>
             <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#0F2239] sm:text-4xl lg:text-5xl">
-              Top Colleges in Tamil Nadu by Stream
+              Courses offered by Top Colleges
             </h2>
             <p className="mt-2.5 max-w-2xl text-base text-slate-600 sm:text-lg">
               Choose your preferred degree stream to browse accredited colleges, fee structures, and admission eligibility.
             </p>
           </div>
-
-          <button
-            type="button"
-            onClick={onOpenTneaDirectory}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#0F2239]/15 bg-white px-5 py-3 text-sm font-bold text-[#0F2239] shadow-xs transition-all hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
-          >
-            <span>Browse 426 TNEA Master Directory</span>
-            <ArrowRight className="h-4 w-4" />
-          </button>
         </div>
 
         {/* 8-Card Grid */}

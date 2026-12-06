@@ -396,7 +396,7 @@ export function AdmissionEnquirySection({
                         <option value="">Select a College</option>
                         {colleges.map((c) => (
                           <option key={c.id} value={c.id}>
-                            {c.tneaCode ? `[${c.tneaCode}] ` : ''}{c.name} ({c.district})
+                            {c.name} ({c.district})
                           </option>
                         ))}
                       </select>

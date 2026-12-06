@@ -49,7 +49,6 @@ export function CollegesPageView({
   onChangeCategory,
   onSelectCollege,
   onBackToZones,
-  onOpenTneaDirectory,
 }: CollegesPageViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDistrict, setSelectedDistrict] = useState<string>('All');
@@ -185,15 +184,6 @@ export function CollegesPageView({
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              {onOpenTneaDirectory && (
-                <button
-                  type="button"
-                  onClick={onOpenTneaDirectory}
-                  className="rounded-xl border border-[#2563EB]/30 bg-blue-50 px-4 py-3 text-xs font-bold text-[#1D4ED8] hover:bg-blue-100 transition-colors"
-                >
-                  Search 426 TNEA Codes →
-                </button>
-              )}
               <div className="rounded-2xl bg-[#0F2239] p-4 text-center text-white shrink-0 shadow-xs">
                 <span className="block text-2xl font-black tabular-nums">
                   {filteredColleges.length}
@@ -333,11 +323,6 @@ export function CollegesPageView({
 
                         {/* Top-Right Floating Badges */}
                         <div className="absolute top-3 right-3 left-3 flex flex-wrap items-center justify-end gap-1.5">
-                          {college.tneaCode && (
-                            <span className="rounded-full bg-[#0F2239]/90 backdrop-blur-xs px-2.5 py-1 text-[11px] font-bold text-white tabular-nums shadow-xs">
-                              TNEA {college.tneaCode}
-                            </span>
-                          )}
                           <span className="rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-1 text-[11px] font-bold text-[#0F2239] shadow-xs">
                             {college.type}
                           </span>
