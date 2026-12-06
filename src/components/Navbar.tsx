@@ -86,29 +86,42 @@ export function Navbar({ onNavigate }: NavbarProps) {
         </div>
 
         <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-          {/* Logo with padding to sit right next to the curve */}
-          <button
-            type="button"
-            onClick={() => handleLinkClick('home')}
-            className="flex items-center gap-3 text-left focus:outline-none pl-3 sm:pl-6 md:pl-8"
-          >
-            <img
-              src="/college-apa-logo.png"
-              alt={agencyConfig.brandName}
-              className="h-10 w-auto object-contain sm:h-11"
-            />
-            <div className="hidden sm:block border-l border-slate-200 pl-3">
-              <span className="font-display block text-base font-extrabold tracking-tight text-[#0F2239]">
-                College APA
-              </span>
-              <span className="block text-[11px] font-medium text-slate-500 leading-tight">
-                Admission &amp; Guidance Centre
-              </span>
-              <span className="block text-[10px] font-bold tracking-wider text-[#2563EB] uppercase mt-0.5">
-                Right Choice
-              </span>
-            </div>
-          </button>
+          <div className="flex items-center gap-3">
+            {/* Mobile Menu Button - Left side before logo */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 md:hidden transition-colors active:scale-95"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6 text-slate-800" />}
+            </button>
+
+            {/* Logo with padding to sit right next to the curve on desktop */}
+            <button
+              type="button"
+              onClick={() => handleLinkClick('home')}
+              className="flex items-center gap-3 text-left focus:outline-none md:pl-8"
+            >
+              <img
+                src="/college-apa-logo.png"
+                alt={agencyConfig.brandName}
+                className="h-10 w-auto object-contain sm:h-11"
+              />
+              <div className="hidden sm:block border-l border-slate-200 pl-3">
+                <span className="font-display block text-base font-extrabold tracking-tight text-[#0F2239]">
+                  College APA
+                </span>
+                <span className="block text-[11px] font-medium text-slate-500 leading-tight">
+                  Admission &amp; Guidance Centre
+                </span>
+                <span className="block text-[10px] font-bold tracking-wider text-[#2563EB] uppercase mt-0.5">
+                  Right Choice
+                </span>
+              </div>
+            </button>
+          </div>
 
           {/* Desktop Links */}
           <nav className="hidden items-center gap-5 lg:gap-7 md:flex" aria-label="Primary Navigation">
@@ -123,17 +136,6 @@ export function Navbar({ onNavigate }: NavbarProps) {
               </button>
             ))}
           </nav>
-
-          {/* Mobile Menu Button - 44px standard accessible touch target */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-700 md:hidden transition-colors active:scale-95"
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6 text-slate-800" />}
-          </button>
         </div>
       </div>
 
