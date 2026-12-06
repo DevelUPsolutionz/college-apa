@@ -96,8 +96,50 @@ export function AboutAgencySection({
               </p>
             </div>
 
-            {/* 4 Feature Highlights Grid */}
+            {/* Feature Highlights Grid */}
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-colors hover:bg-slate-100/70">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-[#2563EB]">
+                  <Building2 className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="font-display text-sm font-bold text-[#0F2239]">
+                    400+ Colleges &amp; Deemed Varsities
+                  </h4>
+                  <p className="mt-0.5 text-xs text-slate-600">
+                    Engineering, Medical, Agriculture, Law, Arts &amp; Paramedical coverage.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-colors hover:bg-slate-100/70">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-[#2563EB]">
+                  <FileCheck className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="font-display text-sm font-bold text-[#0F2239]">
+                    Our Scholarships
+                  </h4>
+                  <p className="mt-0.5 text-xs text-slate-600">
+                    Assistance with PMSS, 7.5% reservation, Labour Welfare &amp; First Graduate benefits.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-colors hover:bg-slate-100/70">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-[#2563EB]">
+                  <Award className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="font-display text-sm font-bold text-[#0F2239]">
+                    11+ Years of Experience
+                  </h4>
+                  <p className="mt-0.5 text-xs text-slate-600">
+                    Over a decade of trusted academic advisory and admission counselling.
+                  </p>
+                </div>
+              </div>
+
               <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-colors hover:bg-slate-100/70">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-[#2563EB]">
                   <CheckCircle2 className="h-5 w-5" />
@@ -112,44 +154,16 @@ export function AboutAgencySection({
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-colors hover:bg-slate-100/70">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-[#2563EB]">
-                  <Building2 className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="font-display text-sm font-bold text-[#0F2239]">
-                    180+ Colleges &amp; Deemed Varsities
-                  </h4>
-                  <p className="mt-0.5 text-xs text-slate-600">
-                    Engineering, Medical, Agriculture, Law &amp; Paramedical coverage.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-colors hover:bg-slate-100/70">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-[#2563EB]">
-                  <FileCheck className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="font-display text-sm font-bold text-[#0F2239]">
-                    Govt &amp; Merit Scholarships
-                  </h4>
-                  <p className="mt-0.5 text-xs text-slate-600">
-                    Assistance with PMSS, 7.5% reservation, and First Graduate benefits.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-colors hover:bg-slate-100/70">
+              <div className="sm:col-span-2 flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-colors hover:bg-slate-100/70">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-[#2563EB]">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <div>
                   <h4 className="font-display text-sm font-bold text-[#0F2239]">
-                    Kumbakonam Central Office
+                    Our Partnered Locations
                   </h4>
                   <p className="mt-0.5 text-xs text-slate-600">
-                    Centrally located in Thanjavur district serving all Tamil Nadu zones.
+                    Covering Chennai, Coimbatore, Trichy, Salem, Namakkal, Thanjavur, Nagapattinam, Madurai, Erode, Vellore, Tirunelveli &amp; all Tamil Nadu zones.
                   </p>
                 </div>
               </div>
