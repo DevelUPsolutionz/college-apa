@@ -18,6 +18,7 @@ import { ScholarshipsSection } from './components/ScholarshipsSection';
 import { LegalPageView } from './components/LegalPageView';
 import { TneaDirectoryPageView } from './components/TneaDirectoryPageView';
 import { TopCategoriesSection } from './components/TopCategoriesSection';
+import { TopMarqueeBanner } from './components/TopMarqueeBanner';
 import { ZonesHomeView } from './components/ZonesHomeView';
 import { agencyConfig } from './data/agencyConfig';
 import { collegesData, tamilNaduZones } from './data/tamilNaduData';
@@ -158,6 +159,7 @@ export function App() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#FAF8F5] text-[#0A1A30]">
+      <TopMarqueeBanner />
       <Navbar onNavigate={handleNavigate} />
 
       <main>
