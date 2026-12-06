@@ -91,7 +91,7 @@ export function AboutAgencySection({
               <p>
                 In the pursuit of realizing your future dreams, our Educational Information and Guidance Center stands as a powerful lighthouse. Here, we don&apos;t just provide information: we offer guidance with one hundred percent reliability, tailored to your individual educational qualifications, interests, and goals.
               </p>
-              <p className="text-slate-500 text-sm sm:text-base">
+              <p>
                 We ensure paths for you to join quality educational institutions that enrich your future, not just in favorable times, but in every phase. Our primary mission is to secure spots for you in your desired higher education stream through transparent processes. We are fully committed to laying the groundwork for your success.
               </p>
             </div>
