@@ -100,8 +100,11 @@ export function Navbar({ onNavigate }: NavbarProps) {
               <span className="font-display block text-base font-extrabold tracking-tight text-[#0F2239]">
                 College APA
               </span>
-              <span className="block text-[11px] font-medium text-slate-500">
+              <span className="block text-[11px] font-medium text-slate-500 leading-tight">
                 Admission &amp; Guidance Centre
+              </span>
+              <span className="block text-[10px] font-bold tracking-wider text-[#2563EB] uppercase mt-0.5">
+                Right Choice
               </span>
             </div>
           </button>
