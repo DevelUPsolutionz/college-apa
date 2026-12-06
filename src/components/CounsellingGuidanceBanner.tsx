@@ -1,5 +1,4 @@
-import { ArrowRight, CheckCircle2, Phone, Sparkles } from 'lucide-react';
-import { agencyConfig } from '../data/agencyConfig';
+import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { counsellingStreams } from '../data/tamilNaduData';
 import { currentAcademicYear } from '../utils/academicYear';
 
@@ -132,7 +131,7 @@ export function CounsellingGuidanceBanner({ onEnquire }: CounsellingGuidanceBann
               ))}
             </div>
 
-            {/* Action Buttons (Matching Image 2: Join with us / Become a teacher) */}
+            {/* Action Buttons */}
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               {onEnquire && (
                 <button
@@ -144,14 +143,6 @@ export function CounsellingGuidanceBanner({ onEnquire }: CounsellingGuidanceBann
                   <ArrowRight className="h-4 w-4" />
                 </button>
               )}
-
-              <a
-                href={`tel:${agencyConfig.phone.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-extrabold text-white backdrop-blur-xs transition-all hover:bg-white/15 hover:border-white/50"
-              >
-                <Phone className="h-4 w-4 text-[#38BDF8]" />
-                <span>TALK TO COUNSELLOR &rarr;</span>
-              </a>
             </div>
           </div>
         </div>
