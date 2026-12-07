@@ -57,7 +57,7 @@ export function ZonesHomeView({
                 whileHover={{ y: -5 }}
                 transition={{ duration: 0.2 }}
                 onClick={() => onSelectZone(zone.id)}
-                className="group cursor-pointer flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition-all hover:border-[#0F2239] hover:shadow-xl hover:shadow-slate-900/5"
+                className="group cursor-pointer flex flex-col justify-between rounded-3xl border-2 border-slate-200/90 bg-white p-7 ring-1 ring-slate-900/5 shadow-md shadow-slate-900/5 transition-all duration-200 hover:border-[#2563EB] hover:ring-4 hover:ring-blue-500/10 hover:shadow-xl hover:shadow-blue-900/10"
               >
                 <div>
                   {/* Top Bar with Icon & Counter */}
