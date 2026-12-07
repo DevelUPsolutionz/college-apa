@@ -71,21 +71,13 @@ export function ZonesHomeView({
                     </span>
                   </div>
 
-                  {/* Zone Name & Tagline */}
-                  <h3 className="font-display mt-5 text-2xl font-extrabold text-[#0F2239] group-hover:text-[#1A365D] transition-colors">
+                  {/* Zone Name */}
+                  <h3 className="font-display mt-4 text-xl sm:text-2xl font-extrabold text-[#0F2239] group-hover:text-[#1A365D] transition-colors">
                     {zone.name}
                   </h3>
 
-                  <p className="mt-1 text-xs font-bold text-amber-600">
-                    {zone.tagline}
-                  </p>
-
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600 line-clamp-3">
-                    {zone.description}
-                  </p>
-
                   {/* District Chips */}
-                  <div className="mt-5 flex flex-wrap gap-1.5">
+                  <div className="mt-4 flex flex-wrap gap-1.5">
                     {zone.districts.map((d) => (
                       <span
                         key={d}
@@ -99,11 +91,7 @@ export function ZonesHomeView({
                 </div>
 
                 {/* Bottom CTA Link */}
-                <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
-                  <span className="text-xs font-bold text-slate-500 group-hover:text-[#0F2239] transition-colors">
-                    View Verified Colleges
-                  </span>
-
+                <div className="mt-5 flex items-center justify-end border-t border-slate-100 pt-3.5">
                   <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F2239] group-hover:translate-x-1 transition-transform">
                     Explore Zone
                     <ArrowRight className="h-3.5 w-3.5 text-amber-500" />
