@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import {
-  Globe,
   Mail,
   MapPin,
   MessageCircle,
@@ -14,16 +12,6 @@ interface ContactFooterProps {
 }
 
 export function ContactFooter({ onNavigate, onOpenLegal }: ContactFooterProps) {
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (newsletterEmail.trim()) {
-      setSubscribed(true);
-    }
-  };
-
   return (
     <footer id="contact" className="relative overflow-hidden bg-[#0A1626] text-slate-300">
       {/* ========================================================
@@ -143,10 +131,10 @@ export function ContactFooter({ onNavigate, onOpenLegal }: ContactFooterProps) {
             <rect width="100%" height="100%" filter="url(#footerGrainTexture)" />
           </svg>
 
-          {/* Inner 4-Column Grid: 1 col (mobile), 2 col (tablet), 12 col (desktop/large monitors) */}
+          {/* Inner 3-Column Grid */}
           <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 lg:gap-12">
             {/* Col 1: Logo, Mission Description & Social Media Icons */}
-            <div className="md:col-span-4">
+            <div className="md:col-span-5">
               <div className="flex items-center gap-3">
                 <div className="rounded-xl bg-white p-2 shadow-sm">
                   <img
@@ -160,14 +148,13 @@ export function ContactFooter({ onNavigate, onOpenLegal }: ContactFooterProps) {
                     College <span className="text-[#38BDF8]">APA</span>
                   </span>
                   <span className="block text-xs font-semibold text-slate-400">
-                    Admission &amp; Guidance Centre
+                    Admission &amp; Guidance Centre • Right Choice
                   </span>
                 </div>
               </div>
 
               <p className="mt-4 text-sm leading-relaxed text-slate-300">
-                Personalized guidance tailored to each student&apos;s individual qualifications,
-                merit cutoff, and career aspirations across all accredited Tamil Nadu institutions.
+                11+ years of trusted admission advisory guiding students across 400+ accredited Engineering, Medical, Paramedical, Agriculture, Law, Arts &amp; Science, and PG institutions in Tamil Nadu.
               </p>
 
               {/* Govt MSME Trust Badge */}
@@ -178,7 +165,7 @@ export function ContactFooter({ onNavigate, onOpenLegal }: ContactFooterProps) {
                 </span>
               </div>
 
-              {/* Social Links Row */}
+              {/* Social Links Row (WhatsApp, Instagram, Facebook) */}
               <div className="mt-6">
                 <p className="text-xs font-black tracking-wider text-white uppercase">
                   FOLLOW US ON:
@@ -194,6 +181,15 @@ export function ContactFooter({ onNavigate, onOpenLegal }: ContactFooterProps) {
                     <MessageCircle className="h-4 w-4" />
                   </a>
                   <a
+                    href="https://www.facebook.com/profile.php?id=61597142487869"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 hover:bg-[#1877F2] hover:text-white transition-all text-xs font-bold"
+                  >
+                    FB
+                  </a>
+                  <a
                     href={agencyConfig.socialLinks.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -202,33 +198,12 @@ export function ContactFooter({ onNavigate, onOpenLegal }: ContactFooterProps) {
                   >
                     IG
                   </a>
-                  <a
-                    href={agencyConfig.socialLinks.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                    className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 hover:bg-[#2563EB] hover:text-white transition-all text-xs font-bold"
-                  >
-                    IN
-                  </a>
-                  <a
-                    href={agencyConfig.socialLinks.youtube}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="YouTube"
-                    className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 hover:bg-[#2563EB] hover:text-white transition-all text-xs font-bold"
-                  >
-                    YT
-                  </a>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-slate-400">
-                    <Globe className="h-4 w-4" />
-                  </span>
                 </div>
               </div>
             </div>
 
-            {/* Col 2: Quick Links (Edura Bulleted List) */}
-            <div className="md:col-span-2 sm:col-span-6">
+            {/* Col 2: Quick Links */}
+            <div className="md:col-span-3 sm:col-span-6">
               <h4 className="font-display text-base font-bold text-white relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-0.5 after:bg-[#2563EB]">
                 Quick Links
               </h4>
@@ -254,10 +229,37 @@ export function ContactFooter({ onNavigate, onOpenLegal }: ContactFooterProps) {
                 <li>
                   <button
                     type="button"
+                    onClick={() => onNavigate('categories')}
+                    className="flex items-center gap-2 hover:text-[#60A5FA] transition-colors text-left"
+                  >
+                    <span className="text-[#38BDF8]">•</span> Courses offered by Top Colleges
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
                     onClick={() => onNavigate('zones')}
+                    className="flex items-center gap-2 hover:text-[#60A5FA] transition-colors text-left"
+                  >
+                    <span className="text-[#38BDF8]">•</span> Top Colleges in Tamilnadu
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('scholarships')}
                     className="flex items-center gap-2 hover:text-[#60A5FA] transition-colors"
                   >
-                    <span className="text-[#38BDF8]">•</span> Explore Zones
+                    <span className="text-[#38BDF8]">•</span> Scholarship
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('right-path')}
+                    className="flex items-center gap-2 hover:text-[#60A5FA] transition-colors"
+                  >
+                    <span className="text-[#38BDF8]">•</span> How to Choose Right Path
                   </button>
                 </li>
                 <li>
@@ -272,15 +274,6 @@ export function ContactFooter({ onNavigate, onOpenLegal }: ContactFooterProps) {
                 <li>
                   <button
                     type="button"
-                    onClick={() => onNavigate('scholarships')}
-                    className="flex items-center gap-2 hover:text-[#60A5FA] transition-colors"
-                  >
-                    <span className="text-[#38BDF8]">•</span> Scholarships
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
                     onClick={() => onNavigate('application')}
                     className="flex items-center gap-2 hover:text-[#60A5FA] transition-colors"
                   >
@@ -290,62 +283,31 @@ export function ContactFooter({ onNavigate, onOpenLegal }: ContactFooterProps) {
               </ul>
             </div>
 
-            {/* Col 3: Counselling Resources (Edura Bulleted List) */}
-            <div className="md:col-span-2 sm:col-span-6">
+            {/* Col 3: Counselling & Scholarships */}
+            <div className="md:col-span-4 sm:col-span-6">
               <h4 className="font-display text-base font-bold text-white relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-0.5 after:bg-[#2563EB]">
-                Counselling
+                Counselling &amp; Scholarships
               </h4>
               <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
                 <li className="flex items-center gap-2">
-                  <span className="text-[#38BDF8]">•</span> TNEA Engineering
+                  <span className="text-[#38BDF8]">•</span> Engineering (B.E. / B.Tech / M.E.)
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-[#38BDF8]">•</span> TNAU Agriculture
+                  <span className="text-[#38BDF8]">•</span> Medical, Nursing &amp; Allied Health
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-[#38BDF8]">•</span> TN Medical Selection
+                  <span className="text-[#38BDF8]">•</span> Agriculture, Law &amp; Architecture
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-[#38BDF8]">•</span> Nursing &amp; B.Pharm
+                  <span className="text-[#38BDF8]">•</span> Arts &amp; Science, Diploma &amp; MBA/MCA
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-[#38BDF8]">•</span> 7.5% Govt Quota
+                  <span className="text-[#38BDF8]">•</span> 7.5% Govt Quota &amp; PMSS
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-[#38BDF8]">•</span> First Graduate Aid
+                  <span className="text-[#38BDF8]">•</span> First Graduate &amp; Labour Welfare Aid
                 </li>
               </ul>
-            </div>
-
-            {/* Col 4: Get in touch! + Newsletter Input Box (Exact Edura Form) */}
-            <div className="md:col-span-4">
-              <h4 className="font-display text-base font-bold text-white relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-0.5 after:bg-[#2563EB]">
-                Get in touch!
-              </h4>
-              <p className="mt-4 text-sm text-slate-300">
-                Subscribe our newsletter to get our latest cutoff updates &amp; counselling notices.
-              </p>
-
-              <form onSubmit={handleSubscribe} className="mt-5 space-y-3">
-                <div className="relative">
-                  <input
-                    type="email"
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    placeholder="Enter Your Email"
-                    required
-                    className="w-full rounded-xl bg-white/10 border border-white/20 py-3 pr-10 pl-4 text-sm text-white placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white/15 focus:outline-none"
-                  />
-                  <Mail className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full rounded-xl bg-[#2563EB] py-3 text-sm font-black text-white uppercase tracking-wider transition-all hover:bg-[#1D4ED8] shadow-md shadow-blue-900/40"
-                >
-                  {subscribed ? 'SUBSCRIBED!' : 'SUBSCRIBE'}
-                </button>
-              </form>
             </div>
           </div>
         </div>
