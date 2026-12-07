@@ -1,10 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { AboutAgencySection } from './components/AboutAgencySection';
-import {
-  AdmissionEnquirySection,
-  type EnquiryPrefill,
-} from './components/AdmissionEnquirySection';
 import { ApplicationFormPageView } from './components/ApplicationFormPageView';
 import { CampusGallerySection } from './components/CampusGallerySection';
 import { ChooseRightPathSection } from './components/ChooseRightPathSection';
@@ -34,7 +30,6 @@ export function App() {
   const [activeCollege, setActiveCollege] = useState<College | null>(null);
   const [applicationCollege, setApplicationCollege] = useState<College | null>(null);
   const [applicationCourse, setApplicationCourse] = useState<Course | null>(null);
-  const [enquiryPrefill] = useState<EnquiryPrefill | null>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -207,12 +202,6 @@ export function App() {
             <ChooseRightPathSection
               onSelectCategory={handleSelectCategory}
               onStartApplication={() => handleNavigate('application')}
-            />
-
-            {/* 9th Section: Admission Enquiry Form */}
-            <AdmissionEnquirySection
-              colleges={collegesData}
-              prefill={enquiryPrefill}
             />
           </>
         )}
