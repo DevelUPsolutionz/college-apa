@@ -131,7 +131,7 @@ export function TopCategoriesSection({
 
         {/* 8-Card Grid */}
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {categoryCards.map((cat) => {
+          {categoryCards.map((cat, index) => {
             const Icon = cat.icon;
             const count = colleges.filter((c) => c.type === cat.type).length;
 
@@ -142,11 +142,13 @@ export function TopCategoriesSection({
                 onClick={() => onSelectCategory(cat.type)}
                 className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#1D4ED8] hover:shadow-lg"
               >
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-200">
                   <img
                     src={cat.image}
                     alt={cat.label}
-                    loading="lazy"
+                    loading={index < 4 ? 'eager' : 'lazy'}
+                    fetchPriority={index < 4 ? 'high' : 'auto'}
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0F2239]/75 via-[#0F2239]/20 to-transparent" />

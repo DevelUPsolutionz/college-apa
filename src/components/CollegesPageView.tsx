@@ -294,7 +294,7 @@ export function CollegesPageView({
               className="mt-8"
             >
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {displayedColleges.map((college) => (
+                {displayedColleges.map((college, idx) => (
                   <motion.article
                     key={college.id}
                     layout
@@ -307,7 +307,9 @@ export function CollegesPageView({
                         <img
                           src={college.imageUrl || college.fallbackImageUrl || '/hero-bg.jpg'}
                           alt={`${college.shortName} campus`}
-                          loading="lazy"
+                          loading={idx < 6 ? 'eager' : 'lazy'}
+                          fetchPriority={idx < 6 ? 'high' : 'auto'}
+                          decoding="async"
                           onError={(e) => {
                             const img = e.currentTarget;
                             const fallback = college.fallbackImageUrl || '/hero-bg.jpg';
