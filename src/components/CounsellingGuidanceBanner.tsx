@@ -1,6 +1,5 @@
-import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { counsellingStreams } from '../data/tamilNaduData';
-import { currentAcademicYear } from '../utils/academicYear';
 
 interface CounsellingGuidanceBannerProps {
   onEnquire?: () => void;
@@ -28,7 +27,7 @@ export function CounsellingGuidanceBanner({ onEnquire }: CounsellingGuidanceBann
             {/* Stat 2 */}
             <div className="p-3 sm:p-4 border-b md:border-b-0 md:border-r border-white/20">
               <p className="font-display text-xl sm:text-3xl lg:text-4xl font-black text-white">
-                180+
+                400+
               </p>
               <p className="mt-1 text-xs sm:text-sm font-medium text-blue-100">
                 Accredited Colleges
@@ -101,14 +100,8 @@ export function CounsellingGuidanceBanner({ onEnquire }: CounsellingGuidanceBann
 
           {/* Content */}
           <div className="relative z-10 mx-auto max-w-3xl">
-            {/* Small Eyebrow Pill */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-bold tracking-wider text-blue-300 uppercase">
-              <Sparkles className="h-3.5 w-3.5 text-[#38BDF8]" />
-              <span>Are You Ready for {currentAcademicYear.shortYear} Counselling?</span>
-            </div>
-
             {/* Main Bold Headline */}
-            <h2 className="font-display mt-5 text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl leading-tight">
+            <h2 className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl leading-tight">
               End-to-End Tamil Nadu{' '}
               <span className="text-[#38BDF8]">Single-Window Guidance</span>
             </h2>
