@@ -139,7 +139,7 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleEnquireCourse = (college: College, course: Course) => {
+  const handleEnquireCourse = (college: College, course: Course | null = null) => {
     setApplicationCollege(college);
     setApplicationCourse(course);
     setCurrentView('application');
@@ -226,7 +226,7 @@ export function App() {
             onChangeZone={(zoneId) => setSelectedZoneId(zoneId)}
             onChangeCategory={(category) => setSelectedCategory(category)}
             onSelectCollege={handleSelectCollege}
-            onApplyCollege={(college) => handleEnquireCourse(college, college.courses[0])}
+            onApplyCollege={(college) => handleEnquireCourse(college, null)}
             onBackToZones={handleBackToZones}
             onOpenTneaDirectory={handleOpenTneaDirectory}
           />
