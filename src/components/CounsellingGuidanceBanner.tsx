@@ -1,11 +1,12 @@
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, MessageCircle } from 'lucide-react';
+import { agencyConfig } from '../data/agencyConfig';
 import { counsellingStreams } from '../data/tamilNaduData';
 
 interface CounsellingGuidanceBannerProps {
   onEnquire?: () => void;
 }
 
-export function CounsellingGuidanceBanner({ onEnquire }: CounsellingGuidanceBannerProps) {
+export function CounsellingGuidanceBanner(_props: CounsellingGuidanceBannerProps) {
   return (
     <section className="relative bg-white pt-6 pb-10 sm:pb-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -124,18 +125,20 @@ export function CounsellingGuidanceBanner({ onEnquire }: CounsellingGuidanceBann
               ))}
             </div>
 
-            {/* Action Buttons */}
+            {/* Action Button */}
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              {onEnquire && (
-                <button
-                  type="button"
-                  onClick={onEnquire}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-blue-600/30 transition-all hover:bg-[#1D4ED8] hover:scale-105"
-                >
-                  <span>JOIN WITH US</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              )}
+              <a
+                href={`https://wa.me/${agencyConfig.whatsappNumber}?text=${encodeURIComponent(
+                  `Hello College APA,\nI would like single-window admission counselling guidance.\n\nName: \nMobile Number: \nPreferred Course / Stream: `
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-xl bg-[#25D366] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/30 transition-all hover:bg-[#20ba5a] hover:scale-105"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Talk to Us</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
             </div>
           </div>
         </div>
