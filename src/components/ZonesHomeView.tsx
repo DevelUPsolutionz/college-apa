@@ -19,7 +19,7 @@ export function ZonesHomeView({
     colleges.filter((c) => c.zoneId === zoneId).length;
 
   return (
-    <section id="zones" className="py-16 sm:py-20 lg:py-24 bg-white">
+    <section id="zones" className="py-10 sm:py-12 lg:py-14 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end border-b border-slate-200 pb-8">

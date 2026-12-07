@@ -45,7 +45,7 @@ export function CampusGallerySection() {
   const [activeModalImage, setActiveModalImage] = useState<GalleryItem | null>(null);
 
   return (
-    <section id="gallery" className="py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-200">
+    <section id="gallery" className="py-10 sm:py-12 lg:py-14 bg-white border-b border-slate-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header (Edura Style with Pill and Bold Heading) */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end border-b border-slate-200 pb-8">

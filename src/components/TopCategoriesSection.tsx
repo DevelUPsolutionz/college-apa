@@ -110,7 +110,7 @@ export function TopCategoriesSection({
   return (
     <section
       id="categories"
-      className="border-b border-slate-200 bg-[#F8FAFC] py-16 sm:py-20 lg:py-24"
+      className="border-b border-slate-200 bg-[#F8FAFC] py-10 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}

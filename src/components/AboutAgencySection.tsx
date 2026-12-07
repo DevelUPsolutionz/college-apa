@@ -16,7 +16,7 @@ export function AboutAgencySection(_props: AboutAgencySectionProps) {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24 border-b border-slate-200"
+      className="relative overflow-hidden bg-white py-10 sm:py-12 lg:py-14 border-b border-slate-200"
     >
       {/* Subtle decorative background circle */}
       <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-blue-50/60 blur-3xl" />

@@ -8,7 +8,7 @@ interface CounsellingGuidanceBannerProps {
 
 export function CounsellingGuidanceBanner({ onEnquire }: CounsellingGuidanceBannerProps) {
   return (
-    <section className="relative bg-white pt-8 pb-16 sm:pb-24">
+    <section className="relative bg-white pt-6 pb-10 sm:pb-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* ========================================================
             1. TOP FLOATING STATS BAR (Matching Image 2 blue header)

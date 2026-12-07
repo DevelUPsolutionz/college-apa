@@ -15,7 +15,7 @@ export function HeroSection({
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[#0A1626] text-white min-h-[600px] lg:min-h-[680px] flex items-center"
+      className="relative overflow-hidden bg-[#0A1626] text-white min-h-[480px] lg:min-h-[540px] flex items-center"
     >
       {/* Background Campus Image with Deep Dark Moody Overlay */}
       <div className="absolute inset-0 z-0">
@@ -84,7 +84,7 @@ export function HeroSection({
         ))}
       </div>
 
-      <div className="relative z-20 mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 w-full">
+      <div className="relative z-20 mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14 w-full">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Left Column: Heading, Badges, CTAs */}
           <motion.div

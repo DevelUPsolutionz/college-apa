@@ -120,7 +120,7 @@ export function AdmissionEnquirySection({
   return (
     <section
       id="enquiry"
-      className="border-b border-slate-200 bg-white py-16 sm:py-20 lg:py-24"
+      className="border-b border-slate-200 bg-white py-10 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
