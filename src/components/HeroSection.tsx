@@ -151,8 +151,8 @@ export function HeroSection({
               {/* Circular Student Photo Frame with Thick White Border (Exact Edura Hero Design) */}
               <div className="relative h-60 w-60 sm:h-80 sm:w-80 md:h-[390px] md:w-[390px] lg:h-[430px] lg:w-[430px] max-w-[calc(100vw-3rem)] max-h-[calc(100vw-3rem)] rounded-full overflow-hidden border-[8px] sm:border-[12px] md:border-[14px] border-white shadow-2xl z-10 bg-slate-200">
                 <img
-                  src="/hero-students.jpg"
-                  alt="Happy College Students"
+                  src="/hero-students.webp"
+                  alt="Happy students guided toward a bright academic career"
                   className="h-full w-full object-cover object-center"
                 />
 
