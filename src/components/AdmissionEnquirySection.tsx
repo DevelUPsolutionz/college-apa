@@ -1,12 +1,10 @@
 import { useMemo, useState } from 'react';
 import {
   CheckCircle2,
-  GraduationCap,
   MessageCircle,
   Send,
   ShieldCheck,
   Sparkles,
-  Zap,
 } from 'lucide-react';
 import { agencyConfig } from '../data/agencyConfig';
 import type { College } from '../types/admissions';
@@ -124,126 +122,70 @@ export function AdmissionEnquirySection({
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Context Column: Elegant Light Golden-Yellow Card with Campus Image Background */}
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#FFFDF5] via-[#FEF3C7] to-[#FDE68A] p-7 sm:p-9 lg:p-10 text-[#071322] shadow-xl shadow-amber-900/5 border-2 border-amber-300/70 flex flex-col justify-between lg:col-span-5">
-            {/* Background Image with Soft Light-Golden Overlay */}
-            <div className="absolute inset-0 z-0">
-              <img
-                src="/hero-students.jpg"
-                alt="Students admission guidance background"
-                className="h-full w-full object-cover object-center opacity-20 filter grayscale mix-blend-multiply"
-              />
-              <div className="absolute inset-0 bg-gradient-to-br from-[#FFFDF5]/92 via-[#FEF3C7]/85 to-[#FDE68A]/80" />
-            </div>
-
-            {/* Playful background doodles & organic shapes */}
-            <div
-              className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-white/40 blur-xl"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-amber-400/20 blur-2xl"
-              aria-hidden="true"
-            />
-
-            {/* Playful floating sparkles */}
-            <div
-              className="pointer-events-none absolute top-6 right-6 opacity-40 select-none text-2xl z-10"
-              aria-hidden="true"
-            >
-              ✨
-            </div>
-            <div
-              className="pointer-events-none absolute bottom-36 right-4 opacity-30 select-none text-xl z-10"
-              aria-hidden="true"
-            >
-              🎓
-            </div>
-
+          {/* Left Context Column: Clean Navy Edura Card */}
+          <div className="relative overflow-hidden rounded-3xl bg-[#0F2239] p-7 sm:p-9 text-white shadow-xl flex flex-col justify-between lg:col-span-5">
             <div className="relative z-10">
-              {/* Tilted Sticker Pill Badge */}
-              <div className="inline-flex -rotate-2 transform items-center gap-2 rounded-full bg-[#071322] px-4 py-1.5 text-xs font-black tracking-wider text-[#F59E0B] shadow-md transition-transform hover:rotate-0">
-                <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
-                <span>DIRECT COUNSELLING DESK</span>
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold tracking-wider text-amber-300 uppercase">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Direct Counselling Desk</span>
               </div>
 
-              {/* Headline */}
-              <h2 className="font-display mt-5 text-3xl sm:text-4xl font-black tracking-tight text-[#071322] leading-tight">
+              <h2 className="font-display mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
                 Request Admission &amp; Counselling Guidance
               </h2>
 
-              {/* Subtitle / Paragraph */}
-              <p className="mt-4 text-base font-medium leading-relaxed text-[#071322]/85">
-                Connect directly with <strong className="font-black text-[#071322] underline decoration-[#F59E0B] decoration-2">Dr. B. Ramesh</strong> for TNEA engineering cutoff calculation, medical/allied health selection, scholarship eligibility (First Graduate, 7.5%, PMSS), and management quota seats.
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
+                Share your preferred college, course, or 12th marks in the form. Our admission team will guide you on seat availability, transparent fee structures, and scholarship eligibility.
               </p>
-
-              {/* 3 Funky Feature Badges / Chips */}
-              <div className="mt-6 flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/80 backdrop-blur-xs px-3 py-1.5 text-xs font-bold text-[#071322] border border-amber-300/80 shadow-xs">
-                  <Zap className="h-3.5 w-3.5 text-[#D97706]" />
-                  Instant Cutoff Calculation
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/80 backdrop-blur-xs px-3 py-1.5 text-xs font-bold text-[#071322] border border-amber-300/80 shadow-xs">
-                  <GraduationCap className="h-3.5 w-3.5 text-[#D97706]" />
-                  180+ Colleges &amp; Deemed
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/80 backdrop-blur-xs px-3 py-1.5 text-xs font-bold text-[#071322] border border-amber-300/80 shadow-xs">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                  Zero Consultation Fee
-                </span>
-              </div>
 
               {/* Selected Course summary pill (if prefilled) */}
               {selectedCollege && selectedCourse && (
-                <div className="mt-5 rounded-2xl border-2 border-dashed border-amber-400/80 bg-white/90 p-4 shadow-sm backdrop-blur-xs">
-                  <p className="text-[11px] font-black tracking-wider text-[#B45309] uppercase">
-                    ⭐ Shortlisted for Direct Enquiry
+                <div className="mt-5 rounded-2xl border border-white/15 bg-white/10 p-4">
+                  <p className="text-[11px] font-bold tracking-wider text-amber-300 uppercase">
+                    Shortlisted for Direct Enquiry
                   </p>
-                  <p className="font-display mt-0.5 text-sm font-bold text-[#071322]">
+                  <p className="font-display mt-0.5 text-sm font-bold text-white">
                     {selectedCourse.name}
                   </p>
-                  <p className="text-xs font-medium text-slate-600">
+                  <p className="text-xs text-slate-300">
                     {selectedCollege.name} • {selectedCollege.district}
                   </p>
                 </div>
               )}
             </div>
 
-            {/* Direct WhatsApp Card with playful chat bubble styling */}
-            <div className="relative z-10 mt-8 rounded-3xl bg-white p-5 sm:p-6 shadow-lg border border-amber-200/80">
-              {/* Cute chat tail indicator */}
-              <div className="absolute -top-2.5 left-8 h-4 w-4 rotate-45 bg-white border-t border-l border-amber-200/80" />
-
+            {/* Direct WhatsApp Card */}
+            <div className="relative z-10 mt-8 rounded-2xl bg-white p-5 sm:p-6 text-[#0F2239] shadow-lg">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
                   <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                   Online Now
                 </span>
-                <span className="text-xs font-bold text-slate-500">Dr. B. Ramesh</span>
+                <span className="text-xs font-bold text-slate-500">College APA</span>
               </div>
 
-              <h3 className="font-display mt-2 text-base sm:text-lg font-black text-[#0F2239]">
+              <h3 className="font-display mt-2.5 text-base sm:text-lg font-extrabold text-[#0F2239]">
                 Instant WhatsApp Desk
               </h3>
               <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-snug">
-                Send your 12th cutoff mark, branch questions, or scholarship doubts directly.
+                Have quick questions on cutoffs or admissions? Message us directly.
               </p>
 
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#071322] px-5 py-3 text-sm font-black text-[#F59E0B] shadow-md transition-all hover:bg-[#1A365D] hover:scale-[1.02]"
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#20ba5a]"
               >
-                <MessageCircle className="h-4 w-4 text-emerald-400" />
+                <MessageCircle className="h-4 w-4" />
                 <span>Chat on WhatsApp ({agencyConfig.whatsappDisplay})</span>
               </a>
             </div>
 
             {/* Bottom Guarantee */}
-            <div className="relative z-10 mt-5 flex items-center justify-center gap-2 text-xs font-bold text-[#071322]/75">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" />
-              <span>100% Confidential &amp; Verified Advisory</span>
+            <div className="relative z-10 mt-5 flex items-center justify-center gap-2 text-xs font-semibold text-slate-300">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" />
+              <span>100% Free &amp; Confidential Advisory</span>
             </div>
           </div>
 
