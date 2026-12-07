@@ -87,7 +87,7 @@ export function ApplicationFormPageView({
   const buildWhatsAppMessage = () => {
     return `🎓 *TAMIL NADU ADMISSION APPLICATION — ${currentAcademicYear.shortYear}*
 *College APA Educational Guidance Centre*
-Chief Counsellor: Dr. B. Ramesh (+91 99528 87324)
+Helpline: +91 99528 87324
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 🏛️ *PREFERRED INSTITUTION & COURSE:*
 • *College:* ${selectedCollege?.name || 'Selected Institution'}
@@ -276,7 +276,7 @@ _Kindly review this application and guide me on admission procedure, transparent
                 Application Submitted Successfully
               </span>
               <h2 className="font-display mt-1 text-2xl font-black text-[#0F2239]">
-                Application Sent to Dr. B. Ramesh on WhatsApp
+                Application Sent to College APA on WhatsApp
               </h2>
               <p className="mt-2 max-w-lg text-sm text-slate-600">
                 Your full student profile has been compiled and forwarded to our Chief Counsellor WhatsApp desk.

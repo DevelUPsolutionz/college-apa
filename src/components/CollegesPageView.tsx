@@ -362,7 +362,7 @@ export function CollegesPageView({
                     <div className="mt-5 mx-5 sm:mx-6 mb-5 sm:mb-6 flex items-center justify-between border-t border-slate-100 pt-4">
                       <a
                         href={`https://wa.me/${agencyConfig.whatsappNumber}?text=${encodeURIComponent(
-                          `Hello Dr. B. Ramesh (College APA),\nI would like to know more details about admission, courses, and fee structure.\n\nName: \nMobile Number: \nCollege: ${college.name} (${college.district})\nCourse: `
+                          `Hello College APA,\nI would like to know more details about admission, courses, and fee structure.\n\nName: \nMobile Number: \nCollege: ${college.name} (${college.district})\nCourse: `
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"

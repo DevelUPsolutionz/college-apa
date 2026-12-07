@@ -307,13 +307,13 @@ export function App() {
         {/* 2. Floating Always-Visible WhatsApp Icon */}
         <a
           href={`https://wa.me/${agencyConfig.whatsappNumber}?text=${encodeURIComponent(
-            `Hello Dr. B. Ramesh (College APA), I would like direct admission and counselling guidance for Tamil Nadu colleges.`
+            `Hello College APA, I would like direct admission and counselling guidance for Tamil Nadu colleges.`
           )}`}
           target="_blank"
           rel="noopener noreferrer"
           className="group relative flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl shadow-emerald-950/40 transition-all duration-300 hover:bg-[#20ba5a] hover:scale-110 active:scale-95"
           aria-label="Direct WhatsApp (+91 99528 87324)"
-          title="Chat on WhatsApp with Dr. B. Ramesh (+91 99528 87324)"
+          title="Chat on WhatsApp with College APA (+91 99528 87324)"
         >
           {/* Subtle pulsing ping ring */}
           <span

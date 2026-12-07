@@ -102,7 +102,7 @@ export function AdmissionEnquirySection({
 
   const buildWhatsAppUrl = () => {
     const lines = [
-      `Hello College APA (Dr. B. Ramesh), I would like admission counselling guidance.`,
+      `Hello College APA, I would like admission counselling guidance.`,
       studentName ? `Student Name: ${studentName}` : '',
       parentName ? `Parent/Guardian: ${parentName}` : '',
       mobile ? `Mobile: ${mobile}` : '',
