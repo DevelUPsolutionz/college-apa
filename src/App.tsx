@@ -177,20 +177,14 @@ export function App() {
               onExploreZones={() => scrollToSection('zones')}
             />
 
-            {/* 3rd Section: Top Colleges in Tamil Nadu (All 8 Streams + 426 TNEA Directory) */}
+            {/* 3rd Section: Top Colleges in Tamil Nadu (All 8 Streams) */}
             <TopCategoriesSection
               colleges={collegesData}
               onSelectCategory={handleSelectCategory}
               onOpenTneaDirectory={handleOpenTneaDirectory}
             />
 
-            {/* 4th Section: How to Choose Right Path? */}
-            <ChooseRightPathSection
-              onSelectCategory={handleSelectCategory}
-              onStartApplication={() => handleNavigate('application')}
-            />
-
-            {/* 5th Section: Tamil Nadu Discovery Zones */}
+            {/* 4th Section: Tamil Nadu Discovery Zones */}
             <ZonesHomeView
               zones={tamilNaduZones}
               colleges={collegesData}
@@ -198,15 +192,21 @@ export function App() {
               onViewAllColleges={handleViewAllColleges}
             />
 
-            {/* 6th Section: Featured Campus & Counselling Event Gallery */}
+            {/* 5th Section: Featured Campus & Counselling Event Gallery */}
             <CampusGallerySection />
 
-            {/* 7th Section: End-to-End Single-Window Guidance Banner (Edura Style with Floating Blue Bar) */}
+            {/* 6th Section: End-to-End Single-Window Guidance Banner (Edura Style with Floating Blue Bar) */}
             <CounsellingGuidanceBanner onEnquire={() => scrollToSection('enquiry')} />
 
-            {/* 8th Section: Government & Merit Scholarships */}
+            {/* 7th Section: Government & Merit Scholarships */}
             <ScholarshipsSection
               onEnquire={() => scrollToSection('enquiry')}
+            />
+
+            {/* 8th Section: How to Choose Right Path? (Placed below Scholarship section) */}
+            <ChooseRightPathSection
+              onSelectCategory={handleSelectCategory}
+              onStartApplication={() => handleNavigate('application')}
             />
 
             {/* 9th Section: Admission Enquiry Form */}
