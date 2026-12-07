@@ -6,11 +6,12 @@ import {
   CheckCircle2,
   Compass,
   Cpu,
-  GraduationCap,
   HeartPulse,
   Lightbulb,
+  MessageCircle,
   Wrench,
 } from 'lucide-react';
+import { agencyConfig } from '../data/agencyConfig';
 import type { CollegeType } from '../types/admissions';
 
 interface ChooseRightPathSectionProps {
@@ -335,14 +336,17 @@ export function ChooseRightPathSection({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onStartApplication}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0F2239] px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#1A365D]"
+          <a
+            href={`https://wa.me/${agencyConfig.whatsappNumber}?text=${encodeURIComponent(
+              `Hello College APA,\nI would like personalized career & admission counselling for my ${activeTab.label} group.\n\nName: \nMobile Number: \n10th / 12th Group: ${activeTab.label}\nPreferred Course / Stream: `
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#20ba5a]"
           >
-            <GraduationCap className="h-4 w-4 text-amber-400" />
-            <span>Get Personalized Counselling</span>
-          </button>
+            <MessageCircle className="h-4 w-4" />
+            <span>Get Counselling on WhatsApp</span>
+          </a>
         </div>
 
         {/* Interactive Group Tabs */}
