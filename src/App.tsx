@@ -11,6 +11,7 @@ import { CounsellingGuidanceBanner } from './components/CounsellingGuidanceBanne
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { ScholarshipsSection } from './components/ScholarshipsSection';
+import { StudentFeedbackSection } from './components/StudentFeedbackSection';
 import { LegalPageView } from './components/LegalPageView';
 import { TneaDirectoryPageView } from './components/TneaDirectoryPageView';
 import { TopCategoriesSection } from './components/TopCategoriesSection';
@@ -203,6 +204,9 @@ export function App() {
               onSelectCategory={handleSelectCategory}
               onStartApplication={() => handleNavigate('application')}
             />
+
+            {/* 9th Section: Student Feedbacks (Before Footer) */}
+            <StudentFeedbackSection />
           </>
         )}
 
