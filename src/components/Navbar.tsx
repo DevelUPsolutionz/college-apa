@@ -85,52 +85,52 @@ export function Navbar({ onNavigate }: NavbarProps) {
           </svg>
         </div>
 
-        <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            {/* Mobile Menu Button - Left side before logo */}
+        <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-4 px-3 py-2.5 sm:px-6 sm:py-3 lg:px-8">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            {/* Mobile / Zoomed Menu Button - Left side before logo */}
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 md:hidden transition-colors active:scale-95"
+              className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 xl:hidden transition-colors active:scale-95"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6 text-slate-800" />}
+              {mobileOpen ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Menu className="h-5 w-5 sm:h-6 sm:w-6 text-slate-800" />}
             </button>
 
             {/* Logo with padding to sit right next to the curve on desktop */}
             <button
               type="button"
               onClick={() => handleLinkClick('home')}
-              className="flex items-center gap-3 text-left focus:outline-none md:pl-8"
+              className="flex items-center gap-2 sm:gap-3 text-left focus:outline-none md:pl-8 shrink-0"
             >
               <img
                 src="/college-apa-logo.png"
                 alt={agencyConfig.brandName}
-                className="h-10 w-auto object-contain sm:h-11"
+                className="h-8 w-auto object-contain sm:h-11 shrink-0"
               />
-              <div className="hidden sm:block border-l border-slate-200 pl-3">
-                <span className="font-display block text-base font-extrabold tracking-tight text-[#0F2239]">
+              <div className="border-l border-slate-200 pl-2 sm:pl-3 whitespace-nowrap">
+                <span className="font-display block text-sm sm:text-base font-extrabold tracking-tight text-[#0F2239] leading-tight">
                   College APA
                 </span>
-                <span className="block text-[11px] font-medium text-slate-500 leading-tight">
+                <span className="block text-[10px] sm:text-[11px] font-medium text-slate-500 leading-tight">
                   Admission &amp; Guidance Centre
                 </span>
-                <span className="block text-[10px] font-bold tracking-wider text-[#2563EB] uppercase mt-0.5">
+                <span className="block text-[9px] sm:text-[10px] font-bold tracking-wider text-[#2563EB] uppercase mt-0.5 leading-tight">
                   Right Choice
                 </span>
               </div>
             </button>
           </div>
 
-          {/* Desktop Links */}
-          <nav className="hidden items-center gap-5 lg:gap-7 md:flex" aria-label="Primary Navigation">
+          {/* Desktop Links (visible at xl 1280px+ so zoom never causes overlap) */}
+          <nav className="hidden items-center gap-4 2xl:gap-7 xl:flex" aria-label="Primary Navigation">
             {navLinks.map((item) => (
               <button
                 key={item.target}
                 type="button"
                 onClick={() => handleLinkClick(item.target)}
-                className="text-sm font-semibold text-slate-700 transition-colors hover:text-[#1D4ED8] whitespace-nowrap"
+                className="text-[13px] 2xl:text-sm font-semibold text-slate-700 transition-colors hover:text-[#1D4ED8] whitespace-nowrap"
               >
                 {item.label}
               </button>
@@ -139,9 +139,9 @@ export function Navbar({ onNavigate }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile / Compact Drawer */}
       {mobileOpen && (
-        <div className="border-t border-slate-100 bg-white px-4 py-4 md:hidden shadow-lg">
+        <div className="border-t border-slate-100 bg-white px-4 py-4 xl:hidden shadow-lg">
           <div className="flex flex-col gap-1.5">
             {navLinks.map((item) => (
               <button
