@@ -14,7 +14,7 @@ import {
   Users,
 } from 'lucide-react';
 import { agencyConfig } from '../data/agencyConfig';
-import { collegesData, tamilNaduZones } from '../data/tamilNaduData';
+import { collegesData } from '../data/tamilNaduData';
 import type { College, Course } from '../types/admissions';
 import { currentAcademicYear } from '../utils/academicYear';
 
@@ -29,15 +29,12 @@ export function ApplicationFormPageView({
   initialCourse,
   onBack,
 }: ApplicationFormPageViewProps) {
-  // Pre-selected or chosen zone, college, and course
-  const [selectedZoneId, setSelectedZoneId] = useState<string>(
-    initialCollege?.zoneId || ''
-  );
+  // Pre-selected or chosen college and manual course name
   const [selectedCollegeId, setSelectedCollegeId] = useState<string>(
     initialCollege?.id || ''
   );
-  const [selectedCourseId, setSelectedCourseId] = useState<string>(
-    initialCourse?.id || ''
+  const [courseName, setCourseName] = useState<string>(
+    initialCourse?.name || ''
   );
 
   const allSelectableColleges = useMemo(() => {
@@ -47,25 +44,9 @@ export function ApplicationFormPageView({
     return collegesData;
   }, [initialCollege]);
 
-  // Filter colleges based on chosen zone (or show all if no zone is chosen yet)
-  const filteredColleges = useMemo(() => {
-    if (!selectedZoneId) return allSelectableColleges;
-    return allSelectableColleges.filter((c) => c.zoneId === selectedZoneId);
-  }, [allSelectableColleges, selectedZoneId]);
-
   const selectedCollege = useMemo(
     () => allSelectableColleges.find((c) => c.id === selectedCollegeId) || null,
     [allSelectableColleges, selectedCollegeId]
-  );
-
-  const availableCourses = useMemo(
-    () => selectedCollege?.courses || [],
-    [selectedCollege]
-  );
-
-  const selectedCourse = useMemo(
-    () => availableCourses.find((c) => c.id === selectedCourseId) || null,
-    [availableCourses, selectedCourseId]
   );
 
   // Form Fields State
@@ -84,13 +65,7 @@ export function ApplicationFormPageView({
   const [community, setCommunity] = useState('BC');
   const [aadharNumber, setAadharNumber] = useState('');
 
-  // 10th Standard Details
-  const [tenthSchoolName, setTenthSchoolName] = useState('');
-  const [tenthSchoolBoard, setTenthSchoolBoard] = useState('State Board');
-  const [tenthYearOfPassing, setTenthYearOfPassing] = useState('2024');
-  const [tenthMark, setTenthMark] = useState('');
-
-  // 12th Standard Details
+  // 12th Standard Details (Optional)
   const [twelfthSchoolName, setTwelfthSchoolName] = useState('');
   const [twelfthSchoolBoard, setTwelfthSchoolBoard] = useState('State Board');
   const [twelfthYearOfPassing, setTwelfthYearOfPassing] = useState('2026');
@@ -98,22 +73,8 @@ export function ApplicationFormPageView({
 
   // Other Details
   const [firstGraduate, setFirstGraduate] = useState<'Yes' | 'No'>('No');
-  const [bloodGroup, setBloodGroup] = useState('O+');
-  const [religion, setReligion] = useState('Hindu');
-  const [nationality, setNationality] = useState('Indian');
   const [email, setEmail] = useState('');
   const [hostel, setHostel] = useState<'Yes' | 'No'>('No');
-
-  // Documents Ready Checklist
-  const [documents, setDocuments] = useState<Record<string, boolean>>({
-    '10th Mark Sheet': true,
-    '12th Mark Sheet': true,
-    'Transfer Certificate (TC)': true,
-    'Community Certificate': true,
-    'Income Certificate': false,
-    'Aadhar Card': true,
-    'Passport Size Photo': true,
-  });
 
   const [submittedSlip, setSubmittedSlip] = useState<{
     refId: string;
@@ -122,16 +83,8 @@ export function ApplicationFormPageView({
 
   const [validationError, setValidationError] = useState('');
 
-  const handleDocumentToggle = (docName: string) => {
-    setDocuments((prev) => ({ ...prev, [docName]: !prev[docName] }));
-  };
-
   // Build the complete, beautifully structured WhatsApp Application payload
   const buildWhatsAppMessage = () => {
-    const docsReady = Object.entries(documents)
-      .filter(([, checked]) => checked)
-      .map(([name]) => name);
-
     return `🎓 *TAMIL NADU ADMISSION APPLICATION — ${currentAcademicYear.shortYear}*
 *College APA Educational Guidance Centre*
 Chief Counsellor: Dr. B. Ramesh (+91 99528 87324)
@@ -139,17 +92,16 @@ Chief Counsellor: Dr. B. Ramesh (+91 99528 87324)
 🏛️ *PREFERRED INSTITUTION & COURSE:*
 • *College:* ${selectedCollege?.name || 'Selected Institution'}
 • *District:* ${selectedCollege?.district || 'Tamil Nadu'}
-• *Course Applied:* ${selectedCourse?.name || 'Undergraduate Stream'}
-• *Hostel Required:* ${hostel}
+• *Course Applied:* ${courseName.trim() || 'Not specified'}
+• *Hosteler:* ${hostel}
 
 👤 *STUDENT PERSONAL DETAILS:*
 • *Student Name:* ${studentName}
 • *Gender:* ${gender}
 • *Date of Birth:* ${dob || 'Not specified'}
-• *Blood Group:* ${bloodGroup}
 • *Community:* ${community}
 • *Aadhar Number:* ${aadharNumber || 'Pending'}
-• *Religion:* ${religion} | *Nationality:* ${nationality}
+• *First Graduate:* ${firstGraduate}
 
 👨‍👩‍👦 *PARENT / GUARDIAN DETAILS:*
 • *Father's Name:* ${fatherName || 'N/A'}
@@ -169,19 +121,10 @@ Chief Counsellor: Dr. B. Ramesh (+91 99528 87324)
 • *School Name:* ${twelfthSchoolName || 'N/A'}
 • *Board:* ${twelfthSchoolBoard}
 • *Year of Passing:* ${twelfthYearOfPassing}
-• *Marks / Cutoff / %:* ${twelfthMark || 'Appearing'}
+• *Marks / Cutoff / %:* ${twelfthMark || 'N/A'}
 
-📖 *10th STANDARD (SSLC) DETAILS:*
-• *School Name:* ${tenthSchoolName || 'N/A'}
-• *Board:* ${tenthSchoolBoard}
-• *Year of Passing:* ${tenthYearOfPassing}
-• *Marks & Percentage:* ${tenthMark || 'N/A'}
-
-⭐ *QUOTAS & CONCESSIONS:*
-• *First Graduate:* ${firstGraduate} (Eligible for Govt Fee Concession)
-
-📁 *DOCUMENTS READY:*
-${docsReady.length > 0 ? docsReady.map((d) => `  ✓ ${d}`).join('\n') : '  None selected yet'}
+📁 *DOCUMENTS:*
+_Will share required documents (10th/12th Mark Sheets, TC, Community, Income, Aadhar, Photo) on WhatsApp._
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 _Kindly review this application and guide me on admission procedure, transparent fee structure, and seat confirmation._`;
   };
@@ -195,8 +138,8 @@ _Kindly review this application and guide me on admission procedure, transparent
       return;
     }
 
-    if (!selectedCourseId) {
-      setValidationError('Please choose your applied course.');
+    if (!courseName.trim()) {
+      setValidationError('Please enter your applied course name.');
       window.scrollTo({ top: 250, behavior: 'smooth' });
       return;
     }
@@ -287,7 +230,7 @@ _Kindly review this application and guide me on admission procedure, transparent
           </div>
 
           {/* Selected College & Course Notification Banner */}
-          {selectedCollege && selectedCourse && (
+          {selectedCollege && courseName.trim() && (
             <div className="mt-6 rounded-2xl bg-blue-50 border border-blue-100 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="flex items-start gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1D4ED8] text-white">
@@ -301,8 +244,7 @@ _Kindly review this application and guide me on admission procedure, transparent
                     {selectedCollege.name} ({selectedCollege.district})
                   </h2>
                   <p className="text-xs text-slate-600">
-                    Applying for: <strong className="text-[#0F2239]">{selectedCourse.name}</strong> •{' '}
-                    {selectedCourse.durationLabel}
+                    Applying for: <strong className="text-[#0F2239]">{courseName}</strong>
                   </p>
                 </div>
               </div>
@@ -382,68 +324,29 @@ _Kindly review this application and guide me on admission procedure, transparent
             MAIN MULTI-PART APPLICATION FORM
             ======================================================== */}
         <form onSubmit={handleSubmit} className="mt-6 space-y-6">
-          {/* SECTION 1: COURSE & INSTITUTION SELECTION */}
+          {/* SECTION 1: COLLEGE & COURSE SELECTION */}
           <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
             <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
               <Building2 className="h-5 w-5 text-[#1D4ED8]" />
               <h3 className="font-display text-lg font-black text-[#0F2239]">
-                1. Target Zone, College &amp; Course Details
+                1. Preferred College &amp; Course Details
               </h3>
             </div>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-3">
-              {/* 1. Zone Selection Dropdown */}
-              <div>
-                <label className="block text-xs font-bold text-[#0F2239] uppercase">
-                  Tamil Nadu Zone / Region <span className="text-rose-500">*</span>
-                </label>
-                <select
-                  value={selectedZoneId}
-                  onChange={(e) => {
-                    const newZoneId = e.target.value;
-                    setSelectedZoneId(newZoneId);
-                    if (selectedCollege && newZoneId && selectedCollege.zoneId !== newZoneId) {
-                      setSelectedCollegeId('');
-                      setSelectedCourseId('');
-                    }
-                  }}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
-                  required
-                >
-                  <option value="">-- Choose Zone / Region --</option>
-                  {tamilNaduZones.map((z) => (
-                    <option key={z.id} value={z.id}>
-                      {z.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* 2. College Selection Dropdown (filtered by zone) */}
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              {/* 1. College Selection Dropdown */}
               <div>
                 <label className="block text-xs font-bold text-[#0F2239] uppercase">
                   Preferred College <span className="text-rose-500">*</span>
                 </label>
                 <select
                   value={selectedCollegeId}
-                  onChange={(e) => {
-                    const colId = e.target.value;
-                    setSelectedCollegeId(colId);
-                    setSelectedCourseId('');
-                    if (colId) {
-                      const col = allSelectableColleges.find((c) => c.id === colId);
-                      if (col && col.zoneId) {
-                        setSelectedZoneId(col.zoneId);
-                      }
-                    }
-                  }}
+                  onChange={(e) => setSelectedCollegeId(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
                   required
                 >
-                  <option value="">
-                    {selectedZoneId ? '-- Choose College in this Zone --' : '-- Choose College --'}
-                  </option>
-                  {filteredColleges.map((col) => (
+                  <option value="">-- Choose College --</option>
+                  {allSelectableColleges.map((col) => (
                     <option key={col.id} value={col.id}>
                       {col.name} ({col.district})
                     </option>
@@ -451,27 +354,19 @@ _Kindly review this application and guide me on admission procedure, transparent
                 </select>
               </div>
 
-              {/* 3. Course Selection Dropdown */}
+              {/* 2. Course Applied (Manual Type Input) */}
               <div>
                 <label className="block text-xs font-bold text-[#0F2239] uppercase">
                   Course Applied <span className="text-rose-500">*</span>
                 </label>
-                <select
-                  value={selectedCourseId}
-                  onChange={(e) => setSelectedCourseId(e.target.value)}
-                  disabled={!selectedCollegeId}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed"
+                <input
+                  type="text"
+                  value={courseName}
+                  onChange={(e) => setCourseName(e.target.value)}
+                  placeholder="Type your preferred course (e.g. B.E. CSE, B.Sc Nursing, B.Com CA)"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
                   required
-                >
-                  <option value="">
-                    {selectedCollegeId ? '-- Select Course --' : '-- Select College First --'}
-                  </option>
-                  {availableCourses.map((crs) => (
-                    <option key={crs.id} value={crs.id}>
-                      {crs.name} ({crs.durationLabel})
-                    </option>
-                  ))}
-                </select>
+                />
               </div>
             </div>
           </div>
@@ -563,47 +458,30 @@ _Kindly review this application and guide me on admission procedure, transparent
 
               <div>
                 <label className="block text-xs font-bold text-[#0F2239] uppercase">
-                  Blood Group
+                  Hosteler
                 </label>
                 <select
-                  value={bloodGroup}
-                  onChange={(e) => setBloodGroup(e.target.value)}
+                  value={hostel}
+                  onChange={(e) => setHostel(e.target.value as 'Yes' | 'No')}
                   className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
                 >
-                  <option value="O+">O+</option>
-                  <option value="A+">A+</option>
-                  <option value="B+">B+</option>
-                  <option value="AB+">AB+</option>
-                  <option value="O-">O-</option>
-                  <option value="A-">A-</option>
-                  <option value="B-">B-</option>
-                  <option value="AB-">AB-</option>
+                  <option value="No">No (Day Scholar)</option>
+                  <option value="Yes">Yes (Hostel Required)</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-[#0F2239] uppercase">
-                  Religion
+                  First Graduate
                 </label>
-                <input
-                  type="text"
-                  value={religion}
-                  onChange={(e) => setReligion(e.target.value)}
-                  placeholder="e.g. Hindu / Muslim / Christian"
+                <select
+                  value={firstGraduate}
+                  onChange={(e) => setFirstGraduate(e.target.value as 'Yes' | 'No')}
                   className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-[#0F2239] uppercase">
-                  Nationality
-                </label>
-                <input
-                  type="text"
-                  value={nationality}
-                  onChange={(e) => setNationality(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
-                />
+                >
+                  <option value="No">No</option>
+                  <option value="Yes">Yes (First Graduate)</option>
+                </select>
               </div>
             </div>
           </div>
@@ -752,12 +630,12 @@ _Kindly review this application and guide me on admission procedure, transparent
             </div>
           </div>
 
-          {/* SECTION 5: 12TH & 10TH ACADEMIC QUALIFICATIONS */}
+          {/* SECTION 5: 12TH ACADEMIC QUALIFICATIONS (OPTIONAL) */}
           <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
             <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
               <GraduationCap className="h-5 w-5 text-[#1D4ED8]" />
               <h3 className="font-display text-lg font-black text-[#0F2239]">
-                5. Academic Performance (12th &amp; 10th Standards)
+                5. Academic Performance (12th Standard — Optional)
               </h3>
             </div>
 
@@ -770,7 +648,7 @@ _Kindly review this application and guide me on admission procedure, transparent
               <div className="mt-4 grid gap-4 sm:grid-cols-3">
                 <div>
                   <label className="block text-xs font-bold text-[#0F2239] uppercase">
-                    12th Group / Stream <span className="text-rose-500">*</span>
+                    12th Group / Stream
                   </label>
                   <select
                     value={twelfthGroup}
@@ -831,77 +709,13 @@ _Kindly review this application and guide me on admission procedure, transparent
 
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-[#0F2239] uppercase">
-                    12th Mark, Percentage &amp; Cutoff <span className="text-rose-500">*</span>
+                    12th Mark, Percentage &amp; Cutoff
                   </label>
                   <input
                     type="text"
                     value={twelfthMark}
                     onChange={(e) => setTwelfthMark(e.target.value)}
                     placeholder="e.g. 520 / 600 (86.6%) • Cutoff: 184.5"
-                    required
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* 10th Details */}
-            <div className="mt-5 rounded-2xl bg-slate-50 border border-slate-200 p-5">
-              <h4 className="font-display text-sm font-bold text-[#0F2239] uppercase tracking-wider text-slate-700">
-                10th Standard (SSLC) Details
-              </h4>
-
-              <div className="mt-4 grid gap-4 sm:grid-cols-4">
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-[#0F2239] uppercase">
-                    10th School Name
-                  </label>
-                  <input
-                    type="text"
-                    value={tenthSchoolName}
-                    onChange={(e) => setTenthSchoolName(e.target.value)}
-                    placeholder="School Name and City"
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[#0F2239] uppercase">
-                    10th School Board
-                  </label>
-                  <select
-                    value={tenthSchoolBoard}
-                    onChange={(e) => setTenthSchoolBoard(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
-                  >
-                    <option value="State Board">Tamil Nadu State Board</option>
-                    <option value="CBSE">CBSE</option>
-                    <option value="ICSE">ICSE</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[#0F2239] uppercase">
-                    10th Year of Passing
-                  </label>
-                  <input
-                    type="text"
-                    value={tenthYearOfPassing}
-                    onChange={(e) => setTenthYearOfPassing(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
-                  />
-                </div>
-
-                <div className="sm:col-span-4">
-                  <label className="block text-xs font-bold text-[#0F2239] uppercase">
-                    10th Marks &amp; Percentage <span className="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={tenthMark}
-                    onChange={(e) => setTenthMark(e.target.value)}
-                    placeholder="e.g. 430 / 500 (86%)"
                     className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none"
                   />
                 </div>
@@ -983,38 +797,37 @@ _Kindly review this application and guide me on admission procedure, transparent
             </div>
           </div>
 
-          {/* SECTION 7: DOCUMENTS CHECKLIST */}
+          {/* SECTION 7: DOCUMENTS TO SHARE ON WHATSAPP */}
           <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
             <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
               <FileCheck2 className="h-5 w-5 text-[#1D4ED8]" />
               <h3 className="font-display text-lg font-black text-[#0F2239]">
-                7. Documents Required Checklist
+                7. Documents Required (Share via WhatsApp)
               </h3>
             </div>
-            <p className="mt-3 text-xs text-slate-500">
-              Please mark the documents you currently have available for verification:
+            <p className="mt-3 text-xs sm:text-sm text-slate-600">
+              After submitting this form, please share the following documents on WhatsApp (<strong className="text-[#0F2239]">{agencyConfig.phone}</strong>) for verification:
             </p>
 
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-              {Object.keys(documents).map((docName, index) => (
-                <label
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-2 md:grid-cols-3">
+              {[
+                '10th Mark Sheet',
+                '12th Mark Sheet',
+                'Transfer Certificate (TC)',
+                'Community Certificate',
+                'Income Certificate',
+                'Aadhar Card',
+                'Passport Size Photo',
+              ].map((docName, index) => (
+                <div
                   key={docName}
-                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3.5 transition-colors ${
-                    documents[docName]
-                      ? 'border-[#1D4ED8] bg-blue-50/50 text-[#0F2239]'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-                  }`}
+                  className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-xs font-bold text-[#0F2239]"
                 >
-                  <input
-                    type="checkbox"
-                    checked={documents[docName]}
-                    onChange={() => handleDocumentToggle(docName)}
-                    className="h-4 w-4 rounded accent-[#1D4ED8]"
-                  />
-                  <span className="text-xs font-bold">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                  <span>
                     {index + 1}) {docName}
                   </span>
-                </label>
+                </div>
               ))}
             </div>
           </div>
@@ -1024,50 +837,12 @@ _Kindly review this application and guide me on admission procedure, transparent
             <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
               <ShieldCheck className="h-5 w-5 text-emerald-600" />
               <h3 className="font-display text-lg font-black text-[#0F2239]">
-                8. Payment Process &amp; Fee Transparency
+                8. Payment Process
               </h3>
             </div>
-            <p className="mt-3 text-xs text-slate-500">
-              100% transparent fee workflow — zero hidden charges or middleman commissions:
+            <p className="mt-4 text-sm leading-relaxed text-slate-700">
+              After you submit your application, our counsellor will review your details and contact you directly. Once your college, course, and admission details are finalized, our team will guide you through the final payment process.
             </p>
-
-            <div className="mt-5 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#0F2239] text-xs font-extrabold text-white">
-                  01
-                </span>
-                <h4 className="mt-2.5 text-xs font-extrabold text-[#0F2239]">
-                  Free Counselling &amp; Seat Verification
-                </h4>
-                <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
-                  Submit this application at zero consultation charge. Dr. B. Ramesh verifies seat availability &amp; scholarship eligibility first.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#1D4ED8] text-xs font-extrabold text-white">
-                  02
-                </span>
-                <h4 className="mt-2.5 text-xs font-extrabold text-[#0F2239]">
-                  Direct Official College Account
-                </h4>
-                <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
-                  Tuition &amp; admission fees are paid directly to the respective College / University official bank account or DD counter.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-xs font-extrabold text-white">
-                  03
-                </span>
-                <h4 className="mt-2.5 text-xs font-extrabold text-[#0F2239]">
-                  Official Receipt &amp; Scholarship Aid
-                </h4>
-                <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
-                  Receive instant official college fee receipt plus PMSS, 7.5% Govt Quota &amp; First Graduate concession adjustment.
-                </p>
-              </div>
-            </div>
           </div>
 
           {/* SUBMIT BUTTON SECTION */}
