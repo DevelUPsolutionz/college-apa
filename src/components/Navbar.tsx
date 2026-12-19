@@ -98,28 +98,20 @@ export function Navbar({ onNavigate }: NavbarProps) {
               {mobileOpen ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Menu className="h-5 w-5 sm:h-6 sm:w-6 text-slate-800" />}
             </button>
 
-            {/* Logo with padding to sit right next to the curve on desktop */}
+            {/* Logo with "Right Choice" stylishly placed below */}
             <button
               type="button"
               onClick={() => handleLinkClick('home')}
-              className="flex items-center gap-2 sm:gap-3 text-left focus:outline-none md:pl-8 shrink-0"
+              className="flex flex-col items-center text-center focus:outline-none md:pl-8 shrink-0"
             >
               <img
                 src="/college-apa-logo.png"
                 alt={agencyConfig.brandName}
-                className="h-8 w-auto object-contain sm:h-11 shrink-0"
+                className="h-8 w-auto object-contain sm:h-10 shrink-0"
               />
-              <div className="border-l border-slate-200 pl-2 sm:pl-3 whitespace-nowrap">
-                <span className="font-display block text-sm sm:text-base font-extrabold tracking-tight text-[#0F2239] leading-tight">
-                  College APA
-                </span>
-                <span className="block text-[10px] sm:text-[11px] font-medium text-slate-500 leading-tight">
-                  Admission &amp; Guidance Centre
-                </span>
-                <span className="block text-[9px] sm:text-[10px] font-bold tracking-wider text-[#2563EB] uppercase mt-0.5 leading-tight">
-                  Right Choice
-                </span>
-              </div>
+              <span className="font-display italic text-[10px] sm:text-[11px] font-extrabold tracking-[0.18em] text-[#1D4ED8] uppercase mt-0.5 leading-none">
+                Right Choice
+              </span>
             </button>
           </div>
 
