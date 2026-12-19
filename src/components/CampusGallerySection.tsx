@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Camera, CheckCircle2, ChevronRight, Eye, Sparkles, X } from 'lucide-react';
+import { Camera, ChevronRight, Eye, Sparkles, X } from 'lucide-react';
 
 interface GalleryItem {
   id: string;
@@ -45,27 +45,34 @@ export function CampusGallerySection() {
   const [activeModalImage, setActiveModalImage] = useState<GalleryItem | null>(null);
 
   return (
-    <section id="gallery" className="py-10 sm:py-12 lg:py-14 bg-white border-b border-slate-200">
+    <section id="gallery" className="py-8 sm:py-10 lg:py-11 bg-white border-b border-slate-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header (Edura Style with Pill and Bold Heading) */}
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end border-b border-slate-200 pb-8">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-bold tracking-wider text-[#0F2239] uppercase">
-              <Camera className="h-3.5 w-3.5 text-[#2563EB]" />
-              <span>Campus &amp; Counselling Gallery</span>
-            </div>
-            <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#0F2239] sm:text-4xl lg:text-5xl">
-              Moments of Achievement &amp; Guidance
-            </h2>
-            <p className="mt-2.5 max-w-2xl text-base text-slate-600 sm:text-lg">
-              A glimpse into our admission counselling sessions, merit felicitations, and student guidance events across Tamil Nadu.
-            </p>
+        {/* Section Header (Centered with Signature Royal Blue & Gold Accent) */}
+        <div className="flex flex-col items-center text-center border-b border-slate-200 pb-8">
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold tracking-wider text-[#1D4ED8] uppercase">
+            <Camera className="h-3.5 w-3.5 text-[#1D4ED8]" />
+            <span>Campus &amp; Counselling Gallery</span>
           </div>
-
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-            <span>4 Featured Event Highlights</span>
-          </div>
+          <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#0F2239] sm:text-4xl lg:text-5xl">
+            Moments of Achievement &amp;{' '}
+            <span className="relative inline-block text-[#1D4ED8]">
+              Guidance
+              <svg
+                viewBox="0 0 200 20"
+                className="absolute -bottom-2 left-0 h-3 w-full"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 15 C55 3, 140 2, 197 8 C140 7, 57 9, 5 18 Z"
+                  fill="#FBBF24"
+                />
+              </svg>
+            </span>
+          </h2>
+          <p className="mt-4 max-w-2xl text-base text-slate-600 sm:text-lg">
+            A glimpse into our admission counselling sessions, merit felicitations, and student guidance events across Tamil Nadu.
+          </p>
         </div>
 
         {/* 4 Large Clean Edura-Style Gallery Cards */}

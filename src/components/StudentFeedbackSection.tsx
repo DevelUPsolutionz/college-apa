@@ -39,7 +39,7 @@ export function StudentFeedbackSection() {
   return (
     <section
       id="feedbacks"
-      className="border-b border-slate-200 bg-[#F8FAFC] py-10 sm:py-12 lg:py-14"
+      className="bg-[#F8FAFC] py-8 sm:py-10 lg:py-11"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -53,71 +53,73 @@ export function StudentFeedbackSection() {
           </h2>
         </div>
 
-        {/* Auto-Scrolling 3s Feedback Card */}
+        {/* Auto-Scrolling 3s Feedback Card with Gradient Border */}
         <div
-          className="relative mt-7 rounded-3xl border-2 border-slate-200/90 bg-white p-6 sm:p-8 lg:p-10 shadow-md shadow-slate-900/5 transition-all"
+          className="mt-7 rounded-[2rem] bg-gradient-to-br from-[#1D4ED8]/50 via-sky-400/35 to-amber-400/65 p-[2px] shadow-[0_20px_48px_-18px_rgba(29,78,216,0.25)] transition-all duration-300 hover:from-[#1D4ED8]/70 hover:via-sky-400/55 hover:to-amber-400/85 hover:shadow-[0_24px_54px_-16px_rgba(29,78,216,0.32)]"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          {/* 5 Stars */}
-          <div className="flex items-center justify-center gap-1 text-amber-400" aria-label="5 out of 5 stars">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
-            ))}
-          </div>
-
-          {/* Quote */}
-          <blockquote className="mt-5 text-center text-sm sm:text-base lg:text-lg font-medium leading-relaxed text-slate-700 max-w-3xl mx-auto min-h-[84px] flex items-center justify-center">
-            &ldquo;{current.quote}&rdquo;
-          </blockquote>
-
-          {/* Student Name */}
-          <div className="mt-5 text-center">
-            <p className="font-display text-base sm:text-lg font-extrabold text-[#0F2239]">
-              {current.name}
-            </p>
-            <p className="text-xs font-semibold text-slate-500">
-              Guided Student • College APA
-            </p>
-          </div>
-
-          {/* Controls: Prev / Dots / Next */}
-          <div className="mt-6 flex items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={() =>
-                setActiveIndex((prev) => (prev - 1 + feedbacks.length) % feedbacks.length)
-              }
-              aria-label="Previous feedback"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-
-            <div className="flex items-center gap-2">
-              {feedbacks.map((fb, idx) => (
-                <button
-                  key={fb.name}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={`Show feedback from ${fb.name}`}
-                  className={`h-2.5 rounded-full transition-all ${
-                    idx === activeIndex
-                      ? 'w-7 bg-[#2563EB]'
-                      : 'w-2.5 bg-slate-300 hover:bg-slate-400'
-                  }`}
-                />
+          <div className="relative overflow-hidden rounded-[calc(2rem-2px)] bg-white p-6 sm:p-8 lg:p-10">
+            {/* 5 Stars */}
+            <div className="flex items-center justify-center gap-1 text-amber-400" aria-label="5 out of 5 stars">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={() => setActiveIndex((prev) => (prev + 1) % feedbacks.length)}
-              aria-label="Next feedback"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
+            {/* Quote */}
+            <blockquote className="mt-5 text-center text-sm sm:text-base lg:text-lg font-medium leading-relaxed text-slate-700 max-w-3xl mx-auto min-h-[84px] flex items-center justify-center">
+              &ldquo;{current.quote}&rdquo;
+            </blockquote>
+
+            {/* Student Name */}
+            <div className="mt-5 text-center">
+              <p className="font-display text-base sm:text-lg font-extrabold text-[#0F2239]">
+                {current.name}
+              </p>
+              <p className="text-xs font-semibold text-slate-500">
+                Guided Student • College APA
+              </p>
+            </div>
+
+            {/* Controls: Prev / Dots / Next */}
+            <div className="mt-6 flex items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveIndex((prev) => (prev - 1 + feedbacks.length) % feedbacks.length)
+                }
+                aria-label="Previous feedback"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+
+              <div className="flex items-center gap-2">
+                {feedbacks.map((fb, idx) => (
+                  <button
+                    key={fb.name}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`Show feedback from ${fb.name}`}
+                    className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                      idx === activeIndex
+                        ? 'w-7 bg-[#2563EB]'
+                        : 'w-2.5 bg-slate-300 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setActiveIndex((prev) => (prev + 1) % feedbacks.length)}
+                aria-label="Next feedback"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

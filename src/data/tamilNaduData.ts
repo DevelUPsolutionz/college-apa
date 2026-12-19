@@ -17,85 +17,110 @@ function getFallbackImageForType(type: CollegeType): string {
  */
 export const tamilNaduZones: Zone[] = [
   {
-    id: 'chennai',
-    name: 'Chennai Zone',
-    shortName: 'Chennai',
-    tagline: 'Chennai, Kanchipuram & Tiruvallur',
-    description:
-      'Autonomous engineering colleges, deemed universities, paramedical, and law institutions across Chennai & surrounding corridors.',
-    districts: ['Chennai', 'Kanchipuram', 'Chengalpattu', 'Tiruvallur'],
-    color: '#0D9488',
-    highlightColor: '#14B8A6',
-    labelPos: { x: 325, y: 78 },
-    pinPos: { x: 298, y: 78 },
-  },
-  {
-    id: 'namakkal-salem',
-    name: 'Namakkal & Salem Zone',
-    shortName: 'Namakkal & Salem',
-    tagline: 'Salem, Namakkal & Kongu North',
-    description:
-      'Leading autonomous engineering, nursing, and agricultural colleges across Namakkal, Tiruchengode, and Salem.',
-    districts: ['Namakkal', 'Salem'],
-    color: '#2563EB',
-    highlightColor: '#3B82F6',
-    labelPos: { x: 162, y: 152 },
-    pinPos: { x: 174, y: 162 },
-  },
-  {
     id: 'coimbatore',
     name: 'Coimbatore Zone',
     shortName: 'Coimbatore',
-    tagline: 'Coimbatore, Erode & Tiruppur',
+    tagline: 'Coimbatore, Tiruppur, Erode, Karur & Nilgiris',
     description:
-      'Top-ranked autonomous engineering, allied health, law, and university campuses across the Coimbatore industrial hub.',
-    districts: ['Coimbatore', 'Erode', 'Tiruppur'],
+      'Top-ranked engineering, medical, allied health, law, and university campuses across Coimbatore, Tiruppur, Erode, Karur, and Nilgiris.',
+    districts: ['Coimbatore', 'Tiruppur', 'Erode', 'Karur', 'Nilgiris'],
     color: '#0284C7',
     highlightColor: '#38BDF8',
     labelPos: { x: 96, y: 226 },
     pinPos: { x: 112, y: 235 },
   },
   {
-    id: 'trichy',
-    name: 'Trichy, Perambalur & Ariyalur',
-    shortName: 'Trichy Region',
-    tagline: 'Tiruchirappalli, Perambalur & Ariyalur',
+    id: 'chennai',
+    name: 'Chennai Zone',
+    shortName: 'Chennai',
+    tagline: 'Chennai, Chengalpattu, Kancheepuram, Thiruvallur, Ranipet & Vellore',
     description:
-      'Central Tamil Nadu engineering, medical, paramedical, and agricultural institutions across Trichy, Perambalur, and Ariyalur.',
-    districts: ['Tiruchirappalli', 'Perambalur', 'Ariyalur', 'Cuddalore'],
+      'Autonomous engineering colleges, deemed universities, paramedical, and law institutions across Chennai, Chengalpattu, Kancheepuram, Thiruvallur, Ranipet, and Vellore.',
+    districts: [
+      'Chennai',
+      'Chengalpattu',
+      'Kancheepuram',
+      'Thiruvallur',
+      'Ranipet',
+      'Vellore',
+    ],
+    color: '#0D9488',
+    highlightColor: '#14B8A6',
+    labelPos: { x: 325, y: 78 },
+    pinPos: { x: 298, y: 78 },
+  },
+  {
+    id: 'trichy',
+    name: 'Trichy Zone',
+    shortName: 'Trichy',
+    tagline: 'Trichy, Perambalur, Thanjavur, Tiruvarur, Nagapattinam, Mayiladuthurai & Pudukottai',
+    description:
+      'Premier engineering, medical, paramedical, and agricultural institutions across Trichy, Perambalur, Thanjavur, Tiruvarur, Nagapattinam, Mayiladuthurai, and Pudukottai.',
+    districts: [
+      'Trichy',
+      'Perambalur',
+      'Thanjavur',
+      'Tiruvarur',
+      'Nagapattinam',
+      'Mayiladuthurai',
+      'Pudukottai',
+    ],
     color: '#0F766E',
     highlightColor: '#2DD4BF',
-    labelPos: { x: 196, y: 256 },
-    pinPos: { x: 196, y: 266 },
+    labelPos: { x: 215, y: 256 },
+    pinPos: { x: 215, y: 266 },
   },
   {
-    id: 'thanjavur',
-    name: 'Thanjavur & Nagapattinam',
-    shortName: 'Thanjavur & Delta',
-    tagline: 'Thanjavur, Kumbakonam & Nagapattinam',
+    id: 'salem-namakkal',
+    name: 'Salem & Namakkal Zone',
+    shortName: 'Salem & Namakkal',
+    tagline: 'Salem, Namakkal, Dharmapuri & Krishnagiri',
     description:
-      'Heritage universities, engineering, and paramedical campuses across Thanjavur, Kumbakonam, Thiruvarur, and Nagapattinam.',
-    districts: ['Thanjavur', 'Nagapattinam', 'Thiruvarur'],
+      'Leading autonomous engineering, nursing, and agricultural colleges across Salem, Namakkal, Dharmapuri, and Krishnagiri.',
+    districts: ['Salem', 'Namakkal', 'Dharmapuri', 'Krishnagiri'],
+    color: '#2563EB',
+    highlightColor: '#3B82F6',
+    labelPos: { x: 162, y: 152 },
+    pinPos: { x: 174, y: 162 },
+  },
+  {
+    id: 'villupuram',
+    name: 'Villupuram Zone',
+    shortName: 'Villupuram',
+    tagline: 'Villupuram, Kallakurichi, Cuddalore, Ariyalur, Thirupattur & Thiruvannamalai',
+    description:
+      'Accredited colleges across Villupuram, Kallakurichi, Cuddalore, Ariyalur, Thirupattur, and Thiruvannamalai districts.',
+    districts: [
+      'Villupuram',
+      'Kallakurichi',
+      'Cuddalore',
+      'Ariyalur',
+      'Thirupattur',
+      'Thiruvannamalai',
+    ],
     color: '#1D4ED8',
     highlightColor: '#60A5FA',
-    labelPos: { x: 274, y: 252 },
-    pinPos: { x: 258, y: 260 },
+    labelPos: { x: 265, y: 165 },
+    pinPos: { x: 252, y: 175 },
   },
   {
-    id: 'other',
-    name: 'South & Other Districts',
-    shortName: 'South & Others',
-    tagline: 'Tirunelveli, Kanyakumari, Vellore & More',
+    id: 'madurai-tirunelveli',
+    name: 'Madurai & Tirunelveli Zone',
+    shortName: 'Madurai & Tirunelveli',
+    tagline: 'Madurai, Dindigul, Theni, Sivaganga, Ramanathapuram, Virudhunagar, Tirunelveli, Tenkasi, Thoothukudi & Kanniyakumari',
     description:
-      'Distinguished institutions across Tirunelveli, Thoothukudi, Kanyakumari, Pudukkottai, Vellore, Virudhunagar, and Dindigul.',
+      'Distinguished institutions across Madurai, Dindigul, Theni, Sivaganga, Ramanathapuram, Virudhunagar, Tirunelveli, Tenkasi, Thoothukudi, and Kanniyakumari.',
     districts: [
-      'Tirunelveli',
-      'Thoothukudi',
-      'Kanyakumari',
-      'Pudukkottai',
-      'Vellore',
-      'Virudhunagar',
+      'Madurai',
       'Dindigul',
+      'Theni',
+      'Sivaganga',
+      'Ramanathapuram',
+      'Virudhunagar',
+      'Tirunelveli',
+      'Tenkasi',
+      'Thoothukudi',
+      'Kanniyakumari',
     ],
     color: '#0369A1',
     highlightColor: '#0EA5E9',
@@ -103,6 +128,29 @@ export const tamilNaduZones: Zone[] = [
     pinPos: { x: 152, y: 374 },
   },
 ];
+
+function getZoneIdForDistrict(district: string, location: string, fallbackZoneId: string): string {
+  const hay = `${district} ${location}`.toLowerCase();
+
+  // Coimbatore Zone
+  if (/(coimbatore|tiruppur|erode|karur|nilgiris|ooty)/.test(hay)) return 'coimbatore';
+  // Chennai Zone
+  if (/(chennai|chengalpattu|kanchipuram|kancheepuram|tiruvallur|thiruvallur|ranipet|vellore)/.test(hay)) return 'chennai';
+  // Salem & Namakkal Zone
+  if (/(salem|namakkal|dharmapuri|krishnagiri|tiruchengode)/.test(hay)) return 'salem-namakkal';
+  // Villupuram Zone
+  if (/(villupuram|viluppuram|kallakurichi|cuddalore|ariyalur|tirupattur|thirupattur|tiruvannamalai|thiruvannamalai)/.test(hay)) return 'villupuram';
+  // Trichy Zone
+  if (/(trichy|tiruchirappalli|perambalur|thanjavur|kumbakonam|thiruvarur|tiruvarur|nagapattinam|mayiladuthurai|pudukkottai|pudukottai)/.test(hay)) return 'trichy';
+  // Madurai & Tirunelveli Zone
+  if (/(madurai|dindigul|theni|sivagang|ramanathapuram|virudhunagar|tirunelveli|tenkasi|thoothukudi|tuticorin|kanyakumari|kanniyakumari)/.test(hay)) return 'madurai-tirunelveli';
+
+  // Fallback mapping for legacy IDs
+  if (fallbackZoneId === 'namakkal-salem') return 'salem-namakkal';
+  if (fallbackZoneId === 'thanjavur' || fallbackZoneId === 'thanjavur-nagapattinam' || fallbackZoneId === 'trichy-perambalur-ariyalur') return 'trichy';
+  if (fallbackZoneId === 'other' || fallbackZoneId === 'other-districts') return 'madurai-tirunelveli';
+  return fallbackZoneId;
+}
 
 function getInitials(name: string): string {
   const words = name
@@ -421,7 +469,7 @@ const extraCategoryColleges = [
     name: "St. Joseph's College (Autonomous)",
     location: 'Chatram Bus Stand, Tiruchirappalli-620002',
     district: 'Tiruchirappalli',
-    zoneId: 'trichy-perambalur-ariyalur',
+    zoneId: 'trichy',
     type: 'Arts & Science',
   },
   {
@@ -435,7 +483,7 @@ const extraCategoryColleges = [
     name: 'AVVM Sri Pushpam College (Autonomous)',
     location: 'Poondi, Thanjavur-613503',
     district: 'Thanjavur',
-    zoneId: 'thanjavur-nagapattinam',
+    zoneId: 'trichy',
     type: 'Arts & Science',
   },
   // Diploma Colleges
@@ -457,21 +505,21 @@ const extraCategoryColleges = [
     name: 'Thiagarajar Polytechnic College (Autonomous)',
     location: 'Junction Main Road, Salem-636005',
     district: 'Salem',
-    zoneId: 'namakkal-salem',
+    zoneId: 'salem-namakkal',
     type: 'Diploma',
   },
   {
     name: 'Seshasayee Institute of Technology (Autonomous)',
     location: 'Ariyamangalam, Tiruchirappalli-620010',
     district: 'Tiruchirappalli',
-    zoneId: 'trichy-perambalur-ariyalur',
+    zoneId: 'trichy',
     type: 'Diploma',
   },
   {
     name: 'Valivalam Desikar Polytechnic College',
     location: 'Palpannaicherry, Nagapattinam-611001',
     district: 'Nagapattinam',
-    zoneId: 'thanjavur-nagapattinam',
+    zoneId: 'trichy',
     type: 'Diploma',
   },
   // M.B.A & M.C.A Colleges
@@ -493,21 +541,21 @@ const extraCategoryColleges = [
     name: 'Bharathidasan Institute of Management (BIM)',
     location: 'BHEL Campus, Tiruchirappalli-620014',
     district: 'Tiruchirappalli',
-    zoneId: 'trichy-perambalur-ariyalur',
+    zoneId: 'trichy',
     type: 'MBA & MCA',
   },
   {
     name: 'Thiagarajar School of Management (TSM)',
     location: 'Pamban Swamy Nagar, Thiruparankundram, Madurai-625005',
     district: 'Madurai',
-    zoneId: 'other-districts',
+    zoneId: 'madurai-tirunelveli',
     type: 'MBA & MCA',
   },
   {
     name: 'Sona School of Management',
     location: 'Junction Main Road, Salem-636005',
     district: 'Salem',
-    zoneId: 'namakkal-salem',
+    zoneId: 'salem-namakkal',
     type: 'MBA & MCA',
   },
 ];
@@ -545,7 +593,7 @@ export const collegesData: College[] = rawColleges.map((item, idx) => {
     tneaCode: code,
     name: item.name,
     shortName: item.name.split('(')[0].trim(),
-    zoneId: item.zoneId,
+    zoneId: getZoneIdForDistrict(item.district, item.location, item.zoneId),
     district: item.district,
     location: item.location,
     type,

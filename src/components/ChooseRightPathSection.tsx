@@ -318,7 +318,7 @@ export function ChooseRightPathSection({
   return (
     <section
       id="right-path"
-      className="border-b border-slate-200 bg-white py-10 sm:py-12 lg:py-14"
+      className="border-b border-slate-200 bg-white py-8 sm:py-10 lg:py-11"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -329,7 +329,21 @@ export function ChooseRightPathSection({
               <span>What Next After 10th / 12th?</span>
             </div>
             <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#0F2239] sm:text-4xl lg:text-5xl">
-              How to Choose the Right Path?
+              How to Choose the{' '}
+              <span className="relative inline-block text-[#1D4ED8]">
+                Right Path?
+                <svg
+                  viewBox="0 0 220 20"
+                  className="absolute -bottom-2 left-0 h-3 w-full"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 15 C60 3, 155 2, 217 8 C155 7, 62 9, 5 18 Z"
+                    fill="#FBBF24"
+                  />
+                </svg>
+              </span>
             </h2>
             <p className="mt-2.5 max-w-2xl text-base text-slate-600 sm:text-lg">
               Select your 10th or 12th subject group below to explore every degree, diploma, entrance test, and career course open to you.

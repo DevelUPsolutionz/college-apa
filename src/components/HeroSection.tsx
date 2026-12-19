@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { CheckCircle2, Sparkles } from 'lucide-react';
+import { ShieldCheck, Users, Zap } from 'lucide-react';
 
 interface HeroSectionProps {
   totalColleges: number;
@@ -8,167 +8,253 @@ interface HeroSectionProps {
   onTalkToExpert: () => void;
 }
 
-export function HeroSection({
-  totalColleges,
-  totalCourses,
-}: HeroSectionProps) {
+export function HeroSection(_props: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[#0A1626] text-white min-h-[480px] lg:min-h-[540px] flex items-center"
+      className="relative overflow-hidden bg-gradient-to-r from-[#041852] via-[#0A42B5] to-[#1D6BF3] text-white min-h-[470px] lg:min-h-[545px] flex items-center"
     >
-      {/* Background Campus Image with Deep Dark Moody Overlay */}
-      <div className="absolute inset-0 z-0">
+      {/* Right-side Students & Campus Backdrop: Bright, vivid, crisp */}
+      <div className="pointer-events-none absolute inset-0 z-0">
         <img
-          src="/hero-bg.jpg"
-          alt="Tamil Nadu University Campus"
-          className="h-full w-full object-cover object-center brightness-40 filter contrast-110"
+          src="/hero-banner-students.webp"
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (!img.dataset.fallback) {
+              img.dataset.fallback = '1';
+              img.src = '/about-graduation.webp';
+            }
+          }}
+          alt="Smiling Indian college students on university campus"
+          className="hidden md:block absolute inset-0 h-full w-full object-cover object-[78%_18%] brightness-[1.07] contrast-[1.05] saturate-[1.15]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#071322] via-[#071322]/90 to-[#0A1828]/60" />
+        {/* Deep royal-to-electric blue gradient strictly on the left side so students stay bright */}
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#03154A] via-[#08349A]/92 md:via-[#08349A]/72 via-[42%] to-transparent to-[67%]"
+          aria-hidden="true"
+        />
+        {/* Electric blue radial glow behind the center transition */}
+        <div
+          className="hidden md:block absolute left-[42%] top-[8%] h-[420px] w-[420px] rounded-full bg-[#1D7BFF]/35 blur-3xl"
+          aria-hidden="true"
+        />
+        {/* Subtle bottom vignette only on the left for badge contrast */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#03154A]/45 via-transparent to-transparent md:w-[55%]"
+          aria-hidden="true"
+        />
       </div>
 
-      {/* 1. Left Corner Bottom: Signature Concentric Ripple Rings (As circled in screenshot) */}
+      {/* Subtle Glowing Blue Halo Arc behind the students */}
       <div
-        className="pointer-events-none absolute -bottom-16 -left-16 z-10 w-72 h-72 sm:w-88 sm:h-88 select-none"
+        className="pointer-events-none hidden md:block absolute left-[50%] lg:left-[52%] top-[12%] z-10 h-[360px] w-[360px] lg:h-[430px] lg:w-[430px] rounded-full border-[2.5px] border-sky-200/75 shadow-[0_0_24px_rgba(125,211,252,0.55)]"
+        style={{ clipPath: 'inset(0 52% 0 0)' }}
+        aria-hidden="true"
+      />
+
+      {/* Subtle decorative glowing arcs & concentric lines on bottom-left */}
+      <div
+        className="pointer-events-none absolute -bottom-24 -left-24 z-10 h-72 w-72 rounded-full border-2 border-sky-400/25"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-16 -left-16 z-10 h-52 w-52 rounded-full border border-sky-300/20"
+        aria-hidden="true"
+      />
+
+      {/* White Paper Airplane (Rocket) + Curved Flight Trail */}
+      <motion.div
+        initial={{ opacity: 0, x: -12, y: 12 }}
+        animate={{ opacity: 1, x: 0, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.25 }}
+        className="pointer-events-none hidden md:block absolute left-[45%] lg:left-[47%] top-[10%] lg:top-[11%] z-20"
         aria-hidden="true"
       >
         <svg
-          viewBox="0 0 320 320"
-          className="w-full h-full text-white/20 overflow-visible"
+          width="118"
+          height="132"
+          viewBox="0 0 118 132"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
+          className="drop-shadow-[0_4px_12px_rgba(255,255,255,0.35)]"
         >
-          {/* Multi-layered organic ripple circles */}
-          <circle cx="80" cy="240" r="45" stroke="currentColor" strokeWidth="2.5" strokeOpacity="0.4" strokeDasharray="3 3" />
-          <circle cx="80" cy="240" r="75" stroke="currentColor" strokeWidth="2.5" strokeOpacity="0.35" />
-          <circle cx="80" cy="240" r="105" stroke="currentColor" strokeWidth="2.5" strokeOpacity="0.3" strokeDasharray="6 4" />
-          <circle cx="80" cy="240" r="140" stroke="currentColor" strokeWidth="2.5" strokeOpacity="0.25" />
-          <circle cx="80" cy="240" r="180" stroke="currentColor" strokeWidth="2" strokeOpacity="0.2" strokeDasharray="8 6" />
-          <circle cx="80" cy="240" r="225" stroke="currentColor" strokeWidth="2" strokeOpacity="0.15" />
+          {/* Delicate curved dotted trail leading straight into the center V fold */}
+          <path
+            d="M12 124 C28 102, 48 84, 62 66 C70 55, 75 47, 79 41"
+            stroke="white"
+            strokeWidth="2"
+            strokeOpacity="0.72"
+            strokeDasharray="4 4"
+            strokeLinecap="round"
+          />
+          {/* White folded paper airplane aligned to trail direction */}
+          <g transform="translate(56, 8) rotate(-4)">
+            <path
+              d="M46 2 L2 24 L20 29 L46 2 Z"
+              fill="#FFFFFF"
+            />
+            <path
+              d="M46 2 L20 29 L24 44 L31 32 L46 2 Z"
+              fill="#DBEAFE"
+            />
+            <path
+              d="M46 2 L31 32 L42 38 L46 2 Z"
+              fill="#FFFFFF"
+            />
+          </g>
         </svg>
+      </motion.div>
+
+      {/* Bottom-Right Floating Script Accent: Dark Navy in Upper-Right Sky */}
+      <div
+        className="pointer-events-none hidden md:block absolute right-6 lg:right-12 xl:right-16 top-7 lg:top-10 z-20 select-none"
+        aria-hidden="true"
+      >
+        <div className="text-center -rotate-6">
+          <span
+            style={{ fontFamily: '"Dancing Script", cursive' }}
+            className="block text-[1.7rem] lg:text-[2.15rem] font-bold tracking-tight text-[#0B1E44] drop-shadow-[0_1px_10px_rgba(255,255,255,0.65)] leading-[1.08]"
+          >
+            Step Closer
+            <br />
+            to Your Career...
+          </span>
+          <svg
+            viewBox="0 0 180 18"
+            className="mx-auto mt-1 h-3.5 w-36 lg:w-44"
+            fill="none"
+          >
+            <path
+              d="M4 13 C55 3, 125 2, 176 7 C124 6, 56 8, 6 16 Z"
+              fill="#FBBF24"
+            />
+          </svg>
+        </div>
       </div>
 
-      {/* 2. Dynamic Vibrant Blue Wave connecting the bottom-left to the center image */}
+      {/* Bottom White Flowing Wave Transition */}
       <div
-        className="pointer-events-none absolute bottom-0 left-0 w-full z-15 overflow-hidden leading-none select-none"
+        className="pointer-events-none absolute -bottom-px left-0 w-full z-20 overflow-hidden leading-none select-none"
         aria-hidden="true"
       >
         <svg
-          viewBox="0 0 1440 180"
+          viewBox="0 0 1440 120"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-20 sm:h-28 md:h-36"
+          className="block w-full h-10 sm:h-12 md:h-14"
           preserveAspectRatio="none"
         >
-          {/* Blue flowing organic wave border like Edura */}
           <path
-            d="M0,160 C240,160 380,80 620,130 C860,180 1020,40 1440,110 L1440,180 L0,180 Z"
-            fill="#2563EB"
-            fillOpacity="0.85"
+            d="M0,42 C260,112 520,16 820,72 C1080,120 1280,56 1440,86 L1440,122 L0,122 Z"
+            fill="#1D6BF3"
+            fillOpacity="0.4"
           />
-          {/* Clean White foreground wave transition */}
           <path
-            d="M0,172 C320,172 460,140 720,165 C980,190 1180,120 1440,150 L1440,180 L0,180 Z"
+            d="M0,78 C320,122 580,56 900,92 C1160,122 1320,82 1440,98 L1440,122 L0,122 Z"
             fill="#FFFFFF"
           />
         </svg>
       </div>
 
-      {/* 3. Subtle Dotted Matrix Grid in bottom-right corner like Edura */}
-      <div
-        className="pointer-events-none absolute bottom-8 right-6 z-20 hidden md:grid grid-cols-6 gap-2.5 opacity-60"
-        aria-hidden="true"
-      >
-        {Array.from({ length: 24 }).map((_, i) => (
-          <span key={i} className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
-        ))}
-      </div>
-
-      <div className="relative z-20 mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14 w-full">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* Left Column: Heading, Badges, CTAs */}
+      {/* Main Content */}
+      <div className="relative z-20 mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 sm:pt-12 sm:pb-18 lg:px-8 lg:pt-14 lg:pb-20 w-full">
+        <div className="max-w-2xl">
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
+            initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.55 }}
-            className="lg:col-span-7"
+            transition={{ duration: 0.5 }}
           >
-            {/* Giant Headline: Fluid typography perfectly scaled across 320px up to 4K displays */}
-            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.6rem] xl:text-[3.9rem] font-extrabold tracking-tight leading-[1.18] sm:leading-[1.12]">
-              Find the Right College.{' '}
-              <br className="hidden sm:inline" />
+            {/* Script Tagline: White cursive with bold tapered golden brush swoosh */}
+            <div className="inline-block">
+              <span
+                style={{ fontFamily: '"Dancing Script", cursive' }}
+                className="block text-[2rem] sm:text-[2.4rem] lg:text-[2.65rem] font-bold tracking-normal text-white leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.2)]"
+              >
+                Your Dream. Our Guidance.
+              </span>
+              <svg
+                viewBox="0 0 320 20"
+                className="mt-1 h-3.5 w-full"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 15 C85 3, 215 2, 318 7 C215 8, 86 10, 4 18 Z"
+                  fill="#FBBF24"
+                />
+              </svg>
+            </div>
+
+            {/* Bold Headline */}
+            <h1 className="font-display mt-3 text-3xl sm:text-4xl md:text-5xl lg:text-[3.55rem] font-extrabold tracking-tight leading-[1.13] text-white">
+              Find the Right College.
+              <br />
               Build the Right{' '}
-              <span className="text-[#2563EB] font-black">Future.</span>
+              <span className="relative inline-block text-[#FBBF24] font-black">
+                Future.
+                {/* Bold tapered curved golden brush stroke under "Future." */}
+                <svg
+                  viewBox="0 0 240 28"
+                  className="absolute -bottom-3 -left-1 h-5 w-[108%]"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 22 C65 4, 155 2, 237 11 C158 9, 68 12, 5 26 Z"
+                    fill="#FBBF24"
+                  />
+                </svg>
+              </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Explore 400+ verified Engineering, Deemed Universities, Paramedical,
-              Law, and Agriculture colleges across Tamil Nadu. Compare transparent
-              fee structures zone-wise, claim government scholarships, and secure your seat.
+            {/* Subtitle */}
+            <p className="mt-7 max-w-xl text-sm sm:text-base lg:text-[1.0625rem] leading-relaxed text-blue-50/95">
+              Explore 400+ verified Engineering, Medical, Paramedical, Law, and
+              Agriculture colleges across Tamil Nadu. Get expert guidance and
+              secure your seat with confidence.
             </p>
 
-            {/* Quick trust metrics */}
-            <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/15 pt-6 text-xs text-slate-300 font-semibold">
-              <span className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[#38BDF8]" />
-                6 Tamil Nadu Regional Zones
-              </span>
-              <span className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[#38BDF8]" />
-                {totalColleges}+ Accredited Colleges
-              </span>
-              <span className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[#38BDF8]" />
-                {totalCourses}+ Verified Courses
-              </span>
-            </div>
-          </motion.div>
+            {/* 3 Feature Badges Row */}
+            <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-5 max-w-xl">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 backdrop-blur-xs border border-white/25 text-white shadow-xs">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
+                <div>
+                  <span className="block text-sm font-extrabold text-white leading-tight">
+                    100% Free
+                  </span>
+                  <span className="block text-[11px] font-medium text-blue-100 leading-tight mt-0.5">
+                    Admission Guidance
+                  </span>
+                </div>
+              </div>
 
-          {/* Right Column: Edura's Signature Circular Framed Student Image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="lg:col-span-5 flex justify-center lg:justify-end"
-          >
-            <div className="relative">
-              {/* Outer white organic backdrop shape like Edura */}
-              <div
-                className="absolute -inset-4 sm:-inset-6 rounded-full bg-white opacity-95 blur-xs shadow-2xl"
-                aria-hidden="true"
-              />
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 backdrop-blur-xs border border-white/25 text-white shadow-xs">
+                  <Users className="h-5 w-5" />
+                </div>
+                <div>
+                  <span className="block text-sm font-extrabold text-white leading-tight">
+                    Expert
+                  </span>
+                  <span className="block text-[11px] font-medium text-blue-100 leading-tight mt-0.5">
+                    Counselling
+                  </span>
+                </div>
+              </div>
 
-              {/* Blue accent ring accentuating the circle */}
-              <div
-                className="absolute -top-3 -left-3 h-24 w-24 rounded-full border-4 border-[#2563EB] opacity-80"
-                aria-hidden="true"
-              />
-              <div
-                className="absolute -bottom-4 -right-4 h-28 w-28 rounded-full bg-[#2563EB]/20 blur-md"
-                aria-hidden="true"
-              />
-
-              {/* Circular Student Photo Frame with Thick White Border (Exact Edura Hero Design) */}
-              <div className="relative h-60 w-60 sm:h-80 sm:w-80 md:h-[390px] md:w-[390px] lg:h-[430px] lg:w-[430px] max-w-[calc(100vw-3rem)] max-h-[calc(100vw-3rem)] rounded-full overflow-hidden border-[8px] sm:border-[12px] md:border-[14px] border-white shadow-2xl z-10 bg-slate-200">
-                <img
-                  src="/hero-students.webp"
-                  alt="Happy students guided toward a bright academic career"
-                  className="h-full w-full object-cover object-center"
-                />
-
-                {/* Floating Stat Badge on bottom-left of circle */}
-                <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 z-20 rounded-2xl bg-white/95 backdrop-blur-md p-2.5 sm:p-3.5 shadow-xl border border-slate-100 flex items-center gap-2.5 sm:gap-3 max-w-[calc(100%-2rem)]">
-                  <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB] text-white">
-                    <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" />
-                  </div>
-                  <div>
-                    <span className="block font-display text-xs sm:text-sm font-black text-[#0A1626]">
-                      100% Free
-                    </span>
-                    <span className="block text-[10px] sm:text-[11px] font-bold text-slate-500">
-                      Admission Guidance
-                    </span>
-                  </div>
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 backdrop-blur-xs border border-amber-300/35 text-[#FBBF24] shadow-xs">
+                  <Zap className="h-5 w-5 fill-[#FBBF24]" />
+                </div>
+                <div>
+                  <span className="block text-sm font-extrabold text-white leading-tight">
+                    Fast &amp; Easy
+                  </span>
+                  <span className="block text-[11px] font-medium text-blue-100 leading-tight mt-0.5">
+                    College Search
+                  </span>
                 </div>
               </div>
             </div>

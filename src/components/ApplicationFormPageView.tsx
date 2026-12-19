@@ -87,7 +87,7 @@ export function ApplicationFormPageView({
   const buildWhatsAppMessage = () => {
     return `🎓 *TAMIL NADU ADMISSION APPLICATION — ${currentAcademicYear.shortYear}*
 *College APA Educational Guidance Centre*
-Helpline: +91 99528 87324
+Helpline: +91 86677 87324
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 🏛️ *PREFERRED INSTITUTION & COURSE:*
 • *College:* ${selectedCollege?.name || 'Selected Institution'}

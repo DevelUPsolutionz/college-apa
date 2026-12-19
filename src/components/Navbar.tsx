@@ -12,7 +12,6 @@ const navLinks = [
   { label: 'Courses offered by Top Colleges', target: 'categories' },
   { label: 'Top Colleges in Tamilnadu', target: 'zones' },
   { label: 'Scholarship', target: 'scholarships' },
-  { label: 'Gallery', target: 'gallery' },
   { label: 'Contact', target: 'contact' },
 ];
 
@@ -109,8 +108,11 @@ export function Navbar({ onNavigate }: NavbarProps) {
                 alt={agencyConfig.brandName}
                 className="h-8 w-auto object-contain sm:h-10 shrink-0"
               />
-              <span className="font-display italic text-[10px] sm:text-[11px] font-extrabold tracking-[0.18em] text-[#1D4ED8] uppercase mt-0.5 leading-none">
-                Right Choice
+              <span
+                style={{ fontFamily: '"Cinzel", serif' }}
+                className="text-[11px] sm:text-xs font-bold tracking-[0.2em] text-[#0F2239] uppercase mt-1.5 leading-none"
+              >
+                RIGHT CHOICE
               </span>
             </button>
           </div>

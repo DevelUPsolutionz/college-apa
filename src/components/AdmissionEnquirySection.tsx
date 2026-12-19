@@ -288,7 +288,7 @@ export function AdmissionEnquirySection({
                         type="tel"
                         value={mobile}
                         onChange={(e) => setMobile(e.target.value)}
-                        placeholder="e.g. 9952887324"
+                        placeholder="e.g. 8667787324"
                         className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#0F2239] focus:outline-none"
                       />
                       {errors.mobile && (

@@ -1096,92 +1096,92 @@
   ],
   "paramedicalColleges": [
     {
-      "name": "DHANALAKSHMI SRINIVASAN INSTITUTE OF MEDICAL SCIENCE",
+      "name": "Dhanalakshmi Srinivasan Institute of Medical Science",
       "location": "Trichy & Perambalur.",
       "district": "Tiruchirappalli",
       "zoneId": "trichy",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "KARPAGAM FACULTY OF MEDICAL SCIENCE & RESEARCH",
+      "name": "Karpagam Faculty of Medical Science & Research",
       "location": "Coimbatore",
       "district": "Coimbatore",
       "zoneId": "coimbatore",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "SRI VENGAKESHVARA MEDICAL COLLEGE",
-      "location": "CHENNAI",
+      "name": "Sri Vengakeshvara Medical College",
+      "location": "Chennai",
       "district": "Chennai",
       "zoneId": "chennai",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "INDRA GANESAN COLLEGE",
+      "name": "Indra Ganesan College",
       "location": "Tiruchirappalli",
       "district": "Tiruchirappalli",
       "zoneId": "trichy",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "KAVERY COLLEGE",
-      "location": "SALEM",
+      "name": "Kavery College",
+      "location": "Salem",
       "district": "Salem",
       "zoneId": "namakkal-salem",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "NERU COLLEGE OF NURSING",
+      "name": "Neru College of Nursing",
       "location": "Tiruchirappalli",
       "district": "Tiruchirappalli",
       "zoneId": "trichy",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "MAHALAKSHMI COLLEGE OF NURSING",
+      "name": "Mahalakshmi College of Nursing",
       "location": "Tiruchirappalli",
       "district": "Tiruchirappalli",
       "zoneId": "trichy",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "SRI AMMAN COLLEGE OF NURSING",
+      "name": "Sri Amman College of Nursing",
       "location": "Tiruchirappalli",
       "district": "Tiruchirappalli",
       "zoneId": "trichy",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "SRI LAKSHMI COLLEGE",
+      "name": "Sri Lakshmi College",
       "location": "Coimbatore",
       "district": "Coimbatore",
       "zoneId": "coimbatore",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "SRI ABIRAMI COLLEGE",
+      "name": "Sri Abirami College",
       "location": "Coimbatore",
       "district": "Coimbatore",
       "zoneId": "coimbatore",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "SASURIE COLLEGE OF NURSING",
+      "name": "Sasurie College of Nursing",
       "location": "Coimbatore",
       "district": "Coimbatore",
       "zoneId": "coimbatore",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "ISSAC NEWTON CAMPUS",
+      "name": "Issac Newton Campus",
       "location": "Nagapattinam",
       "district": "Nagapattinam",
       "zoneId": "thanjavur",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "MOTHER THERASA COLLEGE",
-      "location": "PUDUKOTTAI",
+      "name": "Mother Therasa College",
+      "location": "Pudukottai",
       "district": "Tiruchirappalli",
       "zoneId": "trichy",
       "type": "Paramedical & Nursing"
@@ -1194,77 +1194,77 @@
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "EXCEL COLLEGE",
-      "location": "NAMAKKAL",
-      "district": "Namakkal",
-      "zoneId": "namakkal-salem",
-      "type": "Paramedical & Nursing"
-    },
-    {
-      "name": "PAVAI COLLEGE",
-      "location": "NAMAKKAL",
-      "district": "Namakkal",
-      "zoneId": "namakkal-salem",
-      "type": "Paramedical & Nursing"
-    },
-    {
-      "name": "VIVEKANADA COLLEGE",
-      "location": "NAMAKKAL",
-      "district": "Namakkal",
-      "zoneId": "namakkal-salem",
-      "type": "Paramedical & Nursing"
-    },
-    {
-      "name": "KRISHNA COLLEGE",
-      "location": "Tiruchirappalli",
-      "district": "Tiruchirappalli",
-      "zoneId": "trichy",
-      "type": "Paramedical & Nursing"
-    },
-    {
-      "name": "DHANVANTHIRI COLLEGE",
-      "location": "Tamil Nadu",
-      "district": "Tiruchirappalli",
-      "zoneId": "trichy",
-      "type": "Paramedical & Nursing"
-    },
-    {
-      "name": "SENGUNTHER COLLEGE",
+      "name": "Excel College",
       "location": "Namakkal",
       "district": "Namakkal",
       "zoneId": "namakkal-salem",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "DEEPTHI COLLEGE",
-      "location": "NAMAKKAL",
+      "name": "Pavai College",
+      "location": "Namakkal",
       "district": "Namakkal",
       "zoneId": "namakkal-salem",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "NIGHTINGALE COLLEGE",
+      "name": "Vivekanada College",
+      "location": "Namakkal",
+      "district": "Namakkal",
+      "zoneId": "namakkal-salem",
+      "type": "Paramedical & Nursing"
+    },
+    {
+      "name": "Krishna College",
+      "location": "Tiruchirappalli",
+      "district": "Tiruchirappalli",
+      "zoneId": "trichy",
+      "type": "Paramedical & Nursing"
+    },
+    {
+      "name": "Dhanvanthiri College",
+      "location": "Tamil Nadu",
+      "district": "Tiruchirappalli",
+      "zoneId": "trichy",
+      "type": "Paramedical & Nursing"
+    },
+    {
+      "name": "Sengunther College",
+      "location": "Namakkal",
+      "district": "Namakkal",
+      "zoneId": "namakkal-salem",
+      "type": "Paramedical & Nursing"
+    },
+    {
+      "name": "Deepthi College",
+      "location": "Namakkal",
+      "district": "Namakkal",
+      "zoneId": "namakkal-salem",
+      "type": "Paramedical & Nursing"
+    },
+    {
+      "name": "Nightingale College",
       "location": "Coimbatore",
       "district": "Coimbatore",
       "zoneId": "coimbatore",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "SRI RAI RANGANATHAN COLLEGE",
+      "name": "Sri Rai Ranganathan College",
       "location": "Coimbatore",
       "district": "Coimbatore",
       "zoneId": "coimbatore",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "PGP COLLEGE",
-      "location": "NAMAKKAL",
+      "name": "PGP College",
+      "location": "Namakkal",
       "district": "Namakkal",
       "zoneId": "namakkal-salem",
       "type": "Paramedical & Nursing"
     },
     {
-      "name": "MAHENDRA COLLEGE",
+      "name": "Mahendra College",
       "location": "Salem",
       "district": "Salem",
       "zoneId": "namakkal-salem",

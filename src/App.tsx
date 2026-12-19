@@ -196,7 +196,7 @@ export function App() {
 
             {/* 7th Section: Government & Merit Scholarships */}
             <ScholarshipsSection
-              onEnquire={() => scrollToSection('enquiry')}
+              onApply={() => handleNavigate('application')}
             />
 
             {/* 8th Section: How to Choose Right Path? (Placed below Scholarship section) */}

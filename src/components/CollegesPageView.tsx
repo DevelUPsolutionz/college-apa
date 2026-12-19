@@ -2,8 +2,6 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
-  ArrowUpDown,
-  Building2,
   Filter,
   GraduationCap,
   MapPin,
@@ -13,6 +11,7 @@ import {
 } from 'lucide-react';
 import { agencyConfig } from '../data/agencyConfig';
 import type { College, CollegeType, Zone } from '../types/admissions';
+import { FilterDropdown } from './FilterDropdown';
 
 interface CollegesPageViewProps {
   zones: Zone[];
@@ -27,12 +26,9 @@ interface CollegesPageViewProps {
   onOpenTneaDirectory?: () => void;
 }
 
-type SortOption = 'recommended' | 'name_asc' | 'courses_desc' | 'established_asc';
-
 const collegeTypes: Array<CollegeType | 'All'> = [
   'All',
   'Engineering',
-  'Deemed & Private University',
   'Paramedical & Nursing',
   'Law',
   'Agriculture',
@@ -54,14 +50,12 @@ export function CollegesPageView({
   onBackToZones,
 }: CollegesPageViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedDistrict, setSelectedDistrict] = useState<string>('All');
   const [internalType, setInternalType] = useState<CollegeType | 'All'>('All');
   const selectedType = selectedCategory !== undefined ? selectedCategory : internalType;
   const setSelectedType = (val: CollegeType | 'All') => {
     setInternalType(val);
     onChangeCategory?.(val);
   };
-  const [sortBy, setSortBy] = useState<SortOption>('recommended');
   const [visibleLimit, setVisibleLimit] = useState<number>(18);
 
   const activeZone = zones.find((z) => z.id === selectedZoneId) ?? null;
@@ -71,22 +65,10 @@ export function CollegesPageView({
     return colleges.filter((c) => c.zoneId === selectedZoneId);
   }, [colleges, selectedZoneId]);
 
-  const availableDistricts = useMemo(() => {
-    const set = new Set(zoneColleges.map((c) => c.district));
-    return ['All', ...Array.from(set).sort()];
-  }, [zoneColleges]);
-
-  const effectiveDistrict = availableDistricts.includes(selectedDistrict)
-    ? selectedDistrict
-    : 'All';
-
   const filteredColleges = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
 
-    const list = zoneColleges.filter((college) => {
-      if (effectiveDistrict !== 'All' && college.district !== effectiveDistrict) {
-        return false;
-      }
+    return zoneColleges.filter((college) => {
       if (selectedType !== 'All' && college.type !== selectedType) {
         return false;
       }
@@ -108,29 +90,15 @@ export function CollegesPageView({
 
       return matchesCollege || matchesCourse;
     });
-
-    return [...list].sort((a, b) => {
-      switch (sortBy) {
-        case 'name_asc':
-          return a.name.localeCompare(b.name);
-        case 'courses_desc':
-          return b.courses.length - a.courses.length;
-        case 'established_asc':
-          return (a.established ?? 9999) - (b.established ?? 9999);
-        default:
-          return 0;
-      }
-    });
-  }, [zoneColleges, effectiveDistrict, selectedType, searchQuery, sortBy]);
+  }, [zoneColleges, selectedType, searchQuery]);
 
   const displayedColleges = filteredColleges.slice(0, visibleLimit);
   const hasMore = filteredColleges.length > visibleLimit;
 
   const resetAllFilters = () => {
     setSearchQuery('');
-    setSelectedDistrict('All');
     setSelectedType('All');
-    setSortBy('recommended');
+    onChangeZone(null);
     setVisibleLimit(18);
   };
 
@@ -147,112 +115,53 @@ export function CollegesPageView({
             <ArrowLeft className="h-4 w-4" />
             Back to All Zones
           </button>
-
-          {/* Zone Selector */}
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-slate-500 uppercase">
-              Filter by Zone:
-            </span>
-            <select
-              value={selectedZoneId ?? 'all'}
-              onChange={(e) =>
-                onChangeZone(e.target.value === 'all' ? null : e.target.value)
-              }
-              className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold text-[#0F2239] focus:border-[#0F2239] focus:outline-none"
-            >
-              <option value="all">All Zones ({colleges.length} Colleges)</option>
-              {zones.map((z) => (
-                <option key={z.id} value={z.id}>
-                  {z.name} ({colleges.filter((c) => c.zoneId === z.id).length})
-                </option>
-              ))}
-            </select>
-          </div>
         </div>
 
         {/* Page Banner in Clean White Card */}
         <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
-                <Building2 className="h-3.5 w-3.5 text-[#0F2239]" />
-                {activeZone ? activeZone.name : 'All Tamil Nadu Zones'}
-              </div>
-              <h2 className="font-display mt-2 text-3xl font-extrabold text-[#0F2239] sm:text-4xl">
-                {activeZone ? `${activeZone.name} Colleges` : 'All Tamil Nadu Partner Colleges'}
-              </h2>
-              <p className="mt-1.5 text-sm text-slate-600">
-                {activeZone ? activeZone.description : 'Explore accredited institutions across Tamil Nadu with transparent fee breakdowns.'}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <div className="rounded-2xl bg-[#0F2239] p-4 text-center text-white shrink-0 shadow-xs">
-                <span className="block text-2xl font-black tabular-nums">
-                  {filteredColleges.length}
-                </span>
-                <span className="block text-xs font-semibold text-slate-300">
-                  Institutions Found
-                </span>
-              </div>
-            </div>
+          <div>
+            <h2 className="font-display text-3xl font-extrabold text-[#0F2239] sm:text-4xl">
+              {activeZone ? `${activeZone.name} Colleges` : 'Top Colleges in Tamilnadu'}
+            </h2>
           </div>
 
           {/* Search & Filter Controls */}
           <div className="mt-6 grid gap-3 border-t border-slate-100 pt-5 md:grid-cols-12">
-            <div className="relative md:col-span-5">
+            <div className="relative md:col-span-6">
               <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search college name, TNEA code (e.g. 1432), course, or city..."
+                placeholder="Search college name, course, or city..."
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-4 pl-10 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#0F2239] focus:bg-white focus:outline-none"
               />
             </div>
 
-            <div className="relative md:col-span-3">
-              <MapPin className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <select
-                value={effectiveDistrict}
-                onChange={(e) => setSelectedDistrict(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3 pl-9 text-sm font-semibold text-slate-700 focus:border-[#0F2239] focus:bg-white focus:outline-none"
-              >
-                {availableDistricts.map((d) => (
-                  <option key={d} value={d}>
-                    {d === 'All' ? 'All Districts' : d}
-                  </option>
-                ))}
-              </select>
+            <div className="md:col-span-3">
+              <FilterDropdown
+                value={selectedZoneId ?? 'all'}
+                onChange={(val) => onChangeZone(val === 'all' ? null : val)}
+                icon={MapPin}
+                ariaLabel="Filter by zone"
+                options={[
+                  { value: 'all', label: 'All Zones' },
+                  ...zones.map((z) => ({ value: z.id, label: z.name })),
+                ]}
+              />
             </div>
 
-            <div className="relative md:col-span-2">
-              <Filter className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <select
+            <div className="md:col-span-3">
+              <FilterDropdown
                 value={selectedType}
-                onChange={(e) => setSelectedType(e.target.value as CollegeType | 'All')}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3 pl-9 text-sm font-semibold text-slate-700 focus:border-[#0F2239] focus:bg-white focus:outline-none"
-              >
-                {collegeTypes.map((type) => (
-                  <option key={type} value={type}>
-                    {type === 'All' ? 'All Streams' : type}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="relative md:col-span-2">
-              <ArrowUpDown className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3 pl-9 text-sm font-semibold text-slate-700 focus:border-[#0F2239] focus:bg-white focus:outline-none"
-              >
-                <option value="recommended">Recommended</option>
-                <option value="name_asc">Name (A–Z)</option>
-                <option value="courses_desc">Most Courses</option>
-                <option value="established_asc">Established Year</option>
-              </select>
+                onChange={(val) => setSelectedType(val as CollegeType | 'All')}
+                icon={Filter}
+                ariaLabel="Filter by stream"
+                options={collegeTypes.map((type) => ({
+                  value: type,
+                  label: type === 'All' ? 'All Streams' : type,
+                }))}
+              />
             </div>
           </div>
         </div>
@@ -337,7 +246,7 @@ export function CollegesPageView({
                       </div>
 
                       {/* Card Body */}
-                      <div className="p-5 sm:p-6 pb-0">
+                      <div className="px-5 pt-4 pb-0 sm:px-6 sm:pt-5">
                         <h3 className="font-display text-lg font-bold leading-snug text-[#0F2239] transition-colors group-hover:text-[#1A365D]">
                           {college.name}
                         </h3>
@@ -361,16 +270,16 @@ export function CollegesPageView({
                     </div>
 
                     {/* Card Footer */}
-                    <div className="mt-5 mx-5 sm:mx-6 mb-5 sm:mb-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                    <div className="mx-5 mt-3 mb-4 flex items-center justify-between border-t border-slate-100 pt-3 sm:mx-6 sm:mb-5">
                       <a
                         href={`https://wa.me/${agencyConfig.whatsappNumber}?text=${encodeURIComponent(
                           `Hello College APA,\nI would like to know more details about admission, courses, and fee structure.\n\nName: \nMobile Number: \nCollege: ${college.name} (${college.district})\nCourse: `
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 transition-colors"
+                        className="group/wa inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 shadow-xs transition-all duration-200 hover:border-[#25D366] hover:bg-[#25D366] hover:text-white hover:shadow-sm hover:shadow-emerald-500/25"
                       >
-                        <MessageCircle className="h-4 w-4 text-[#25D366]" />
+                        <MessageCircle className="h-4 w-4 text-[#16A34A] transition-colors group-hover/wa:text-white" />
                         <span>Know More</span>
                       </a>
 

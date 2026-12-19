@@ -4,19 +4,19 @@ import {
   Award,
   BookOpen,
   Briefcase,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   GraduationCap,
   Landmark,
+  MessageCircle,
   ShieldAlert,
   Sparkles,
 } from 'lucide-react';
+import { agencyConfig } from '../data/agencyConfig';
 import { scholarshipsData } from '../data/tamilNaduData';
-import { currentAcademicYear } from '../utils/academicYear';
 
 interface ScholarshipsSectionProps {
-  onEnquire?: () => void;
+  onApply?: () => void;
 }
 
 // Map each scholarship to a dedicated iconic symbol
@@ -29,7 +29,7 @@ const scholarshipIcons = [
   BookOpen,      // First Graduate
 ];
 
-export function ScholarshipsSection({ onEnquire }: ScholarshipsSectionProps) {
+export function ScholarshipsSection({ onApply }: ScholarshipsSectionProps) {
   const [currentPage, setCurrentPage] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -54,7 +54,7 @@ export function ScholarshipsSection({ onEnquire }: ScholarshipsSectionProps) {
   return (
     <section
       id="scholarships"
-      className="border-b border-slate-200 bg-[#F8FAFC] py-10 sm:py-12 lg:py-14"
+      className="border-b border-slate-200 bg-[#F8FAFC] py-8 sm:py-10 lg:py-11"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -65,7 +65,22 @@ export function ScholarshipsSection({ onEnquire }: ScholarshipsSectionProps) {
               <span>Financial Aid &amp; Quotas</span>
             </div>
             <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#0F2239] sm:text-4xl lg:text-5xl">
-              Government &amp; Merit Scholarships We Assist With
+              Government &amp; Merit{' '}
+              <span className="relative inline-block text-[#1D4ED8]">
+                Scholarships
+                <svg
+                  viewBox="0 0 240 20"
+                  className="absolute -bottom-2 left-0 h-3 w-full"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 15 C65 3, 170 2, 237 8 C170 7, 68 9, 5 18 Z"
+                    fill="#FBBF24"
+                  />
+                </svg>
+              </span>{' '}
+              We Assist With
             </h2>
             <p className="mt-2.5 max-w-2xl text-base text-slate-600 sm:text-lg">
               Official scholarship processing and quota eligibility checks from your admissions file to reduce your college fee burden.
@@ -132,10 +147,7 @@ export function ScholarshipsSection({ onEnquire }: ScholarshipsSectionProps) {
                     <div>
                       {/* Top Header beside the blue corner */}
                       <div className="pl-16 sm:pl-20 min-h-[56px] flex flex-col justify-center">
-                        <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">
-                          Eligible for {currentAcademicYear.shortYear} Intake
-                        </span>
-                        <h3 className="font-display mt-0.5 text-base sm:text-lg font-black text-[#0F2239] uppercase tracking-wide">
+                        <h3 className="font-display text-base sm:text-lg font-black text-[#0F2239] uppercase tracking-wide">
                           {sch.title}
                         </h3>
                       </div>
@@ -151,21 +163,27 @@ export function ScholarshipsSection({ onEnquire }: ScholarshipsSectionProps) {
                       </div>
                     </div>
 
-                    {/* Bottom Action Strip */}
-                    <div className="mt-7 flex items-center justify-between border-t border-slate-100 pt-4">
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                        <span>Free Eligibility Verification</span>
-                      </div>
-                      {onEnquire && (
-                        <button
-                          type="button"
-                          onClick={onEnquire}
-                          className="inline-flex items-center gap-1 text-xs font-black text-[#1D4ED8] group-hover:translate-x-0.5 transition-transform hover:underline"
-                        >
-                          Check &rarr;
-                        </button>
-                      )}
+                    {/* Bottom Action Strip: Know More (WhatsApp) + Apply Now (Application Form) */}
+                    <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                      <a
+                        href={`https://wa.me/${agencyConfig.whatsappNumber}?text=${encodeURIComponent(
+                          `Hello College APA,\nI would like to know more details about eligibility and benefits for this scholarship.\n\nName: \nMobile Number: \nScholarship: ${sch.title}\nPreferred Course / College: `
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/wa inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 shadow-xs transition-all duration-200 hover:border-[#25D366] hover:bg-[#25D366] hover:text-white hover:shadow-sm hover:shadow-emerald-500/25"
+                      >
+                        <MessageCircle className="h-4 w-4 text-[#16A34A] transition-colors group-hover/wa:text-white" />
+                        <span>Know More</span>
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={onApply}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-bold text-white shadow-xs transition-all hover:bg-[#1D4ED8] cursor-pointer"
+                      >
+                        Apply Now &rarr;
+                      </button>
                     </div>
                   </div>
                 );

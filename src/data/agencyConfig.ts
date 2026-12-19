@@ -6,9 +6,9 @@ export const agencyConfig: AgencyConfig = {
   chiefAdvisor: 'Dr. B. Ramesh',
   legalEntityName: 'APA EDUCATIONAL SERVICES',
   udyamRegistration: 'UDYAM-TN-22-0124890',
-  phone: '+91 99528 87324',
-  whatsappNumber: '919952887324',
-  whatsappDisplay: '+91 99528 87324',
+  phone: '+91 86677 87324',
+  whatsappNumber: '918667787324',
+  whatsappDisplay: '+91 86677 87324',
   email: 'collegeadmsnservices@gmail.com',
   officialEmail: 'drrameshbala82@gmail.com',
   address:

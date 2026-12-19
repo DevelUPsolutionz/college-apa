@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { College, CollegeType, Zone } from '../types/admissions';
+import { FilterDropdown } from './FilterDropdown';
 
 interface CollegeDirectoryProps {
   zones: Zone[];
@@ -26,7 +27,6 @@ type SortOption = 'recommended' | 'name_asc' | 'courses_desc' | 'established_asc
 const collegeTypes: Array<CollegeType | 'All'> = [
   'All',
   'Engineering',
-  'Deemed & Private University',
   'Paramedical & Nursing',
   'Law',
   'Agriculture',
@@ -151,28 +151,22 @@ export function CollegeDirectory({
           </div>
 
           {/* Zone Switcher */}
-          <div className="flex flex-wrap items-center gap-2">
-            <label
-              htmlFor="zone-switcher"
-              className="text-xs font-bold text-slate-500 uppercase"
-            >
+          <div className="flex flex-wrap items-center gap-2 min-w-[230px]">
+            <span className="text-xs font-bold text-slate-500 uppercase">
               Zone:
-            </label>
-            <select
-              id="zone-switcher"
-              value={selectedZoneId ?? 'all'}
-              onChange={(e) =>
-                onChangeZone(e.target.value === 'all' ? null : e.target.value)
-              }
-              className="rounded-xl border border-amber-200 bg-amber-50/50 px-3.5 py-2 text-sm font-bold text-[#082142] focus:border-[#C9881A] focus:outline-none"
-            >
-              <option value="all">All Zones ({colleges.length})</option>
-              {zones.map((z) => (
-                <option key={z.id} value={z.id}>
-                  {z.name} ({colleges.filter((c) => c.zoneId === z.id).length})
-                </option>
-              ))}
-            </select>
+            </span>
+            <div className="min-w-[200px] flex-1">
+              <FilterDropdown
+                value={selectedZoneId ?? 'all'}
+                onChange={(val) => onChangeZone(val === 'all' ? null : val)}
+                icon={MapPin}
+                ariaLabel="Filter by zone"
+                options={[
+                  { value: 'all', label: 'All Zones' },
+                  ...zones.map((z) => ({ value: z.id, label: z.name })),
+                ]}
+              />
+            </div>
           </div>
         </div>
 
@@ -192,55 +186,47 @@ export function CollegeDirectory({
           </div>
 
           {/* District Filter */}
-          <div className="relative md:col-span-3">
-            <MapPin className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <select
+          <div className="md:col-span-3">
+            <FilterDropdown
               value={effectiveDistrict}
-              onChange={(e) => setSelectedDistrict(e.target.value)}
-              aria-label="Filter by district"
-              className="w-full rounded-xl border border-slate-200 bg-[#FAF8F5] py-2.5 pr-3 pl-9 text-sm font-semibold text-slate-700 focus:border-[#C9881A] focus:bg-white focus:outline-none"
-            >
-              {availableDistricts.map((d) => (
-                <option key={d} value={d}>
-                  {d === 'All' ? 'All Districts' : d}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => setSelectedDistrict(val)}
+              icon={MapPin}
+              ariaLabel="Filter by district"
+              options={availableDistricts.map((d) => ({
+                value: d,
+                label: d === 'All' ? 'All Districts' : d,
+              }))}
+            />
           </div>
 
           {/* Category Filter */}
-          <div className="relative md:col-span-2">
-            <Filter className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <select
+          <div className="md:col-span-2">
+            <FilterDropdown
               value={selectedType}
-              onChange={(e) =>
-                setSelectedType(e.target.value as CollegeType | 'All')
-              }
-              aria-label="Filter by college category"
-              className="w-full rounded-xl border border-slate-200 bg-[#FAF8F5] py-2.5 pr-3 pl-9 text-sm font-semibold text-slate-700 focus:border-[#C9881A] focus:bg-white focus:outline-none"
-            >
-              {collegeTypes.map((type) => (
-                <option key={type} value={type}>
-                  {type === 'All' ? 'All Streams' : type}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => setSelectedType(val as CollegeType | 'All')}
+              icon={Filter}
+              ariaLabel="Filter by college category"
+              options={collegeTypes.map((type) => ({
+                value: type,
+                label: type === 'All' ? 'All Streams' : type,
+              }))}
+            />
           </div>
 
           {/* Sort */}
-          <div className="relative md:col-span-2">
-            <ArrowUpDown className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <select
+          <div className="md:col-span-2">
+            <FilterDropdown
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortOption)}
-              aria-label="Sort colleges"
-              className="w-full rounded-xl border border-slate-200 bg-[#FAF8F5] py-2.5 pr-3 pl-9 text-sm font-semibold text-slate-700 focus:border-[#C9881A] focus:bg-white focus:outline-none"
-            >
-              <option value="recommended">Recommended</option>
-              <option value="name_asc">Name (A–Z)</option>
-              <option value="courses_desc">Most Courses</option>
-              <option value="established_asc">Established Year</option>
-            </select>
+              onChange={(val) => setSortBy(val as SortOption)}
+              icon={ArrowUpDown}
+              ariaLabel="Sort colleges"
+              options={[
+                { value: 'recommended', label: 'Recommended' },
+                { value: 'name_asc', label: 'Name (A–Z)' },
+                { value: 'courses_desc', label: 'Most Courses' },
+                { value: 'established_asc', label: 'Established Year' },
+              ]}
+            />
           </div>
         </div>
 
@@ -349,7 +335,7 @@ export function CollegeDirectory({
                     </div>
 
                     {/* Card Footer */}
-                    <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                    <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
                       <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
                         <BookOpen className="h-4 w-4 text-[#C9881A]" />
                         <span className="tabular-nums">

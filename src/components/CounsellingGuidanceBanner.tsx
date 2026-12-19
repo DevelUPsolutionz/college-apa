@@ -136,7 +136,7 @@ export function CounsellingGuidanceBanner(_props: CounsellingGuidanceBannerProps
                 className="inline-flex items-center gap-2.5 rounded-xl bg-[#25D366] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/30 transition-all hover:bg-[#20ba5a] hover:scale-105"
               >
                 <MessageCircle className="h-4 w-4" />
-                <span>Talk to Us</span>
+                <span>Enquire for More Info</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>

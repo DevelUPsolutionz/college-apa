@@ -36,7 +36,7 @@ const categoryCards: CategoryCardConfig[] = [
     icon: Cpu,
     accentBg: 'bg-blue-50',
     accentText: 'text-blue-700',
-    image: '/colleges/fallback-engineering.webp',
+    image: '/categories/engineering.webp',
   },
   {
     type: 'Paramedical & Nursing',
@@ -45,7 +45,7 @@ const categoryCards: CategoryCardConfig[] = [
     icon: HeartPulse,
     accentBg: 'bg-rose-50',
     accentText: 'text-rose-700',
-    image: '/colleges/fallback-paramedical-nursing.webp',
+    image: '/categories/paramedical.webp',
   },
   {
     type: 'Agriculture',
@@ -54,7 +54,7 @@ const categoryCards: CategoryCardConfig[] = [
     icon: Sprout,
     accentBg: 'bg-emerald-50',
     accentText: 'text-emerald-700',
-    image: '/colleges/fallback-agriculture.webp',
+    image: '/categories/agriculture.webp',
   },
   {
     type: 'Law',
@@ -63,7 +63,7 @@ const categoryCards: CategoryCardConfig[] = [
     icon: Scale,
     accentBg: 'bg-amber-50',
     accentText: 'text-amber-700',
-    image: '/colleges/fallback-law.webp',
+    image: '/categories/law.webp',
   },
   {
     type: 'Architecture',
@@ -72,7 +72,7 @@ const categoryCards: CategoryCardConfig[] = [
     icon: Building2,
     accentBg: 'bg-indigo-50',
     accentText: 'text-indigo-700',
-    image: '/colleges/fallback-architecture.webp',
+    image: '/categories/architecture.webp',
   },
   {
     type: 'Arts & Science',
@@ -81,7 +81,7 @@ const categoryCards: CategoryCardConfig[] = [
     icon: BookOpen,
     accentBg: 'bg-cyan-50',
     accentText: 'text-cyan-700',
-    image: '/colleges/fallback-arts-science.webp',
+    image: '/categories/arts-science.webp',
   },
   {
     type: 'Diploma',
@@ -90,7 +90,7 @@ const categoryCards: CategoryCardConfig[] = [
     icon: Wrench,
     accentBg: 'bg-orange-50',
     accentText: 'text-orange-700',
-    image: '/colleges/fallback-engineering.webp',
+    image: '/categories/polytechnic.webp',
   },
   {
     type: 'MBA & MCA',
@@ -104,13 +104,12 @@ const categoryCards: CategoryCardConfig[] = [
 ];
 
 export function TopCategoriesSection({
-  colleges,
   onSelectCategory,
 }: TopCategoriesSectionProps) {
   return (
     <section
       id="categories"
-      className="border-b border-slate-200 bg-[#F8FAFC] py-10 sm:py-12 lg:py-14"
+      className="border-b border-slate-200 bg-[#F8FAFC] py-8 sm:py-10 lg:py-11"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -121,7 +120,21 @@ export function TopCategoriesSection({
               <span>All 8 Academic Streams</span>
             </div>
             <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#0F2239] sm:text-4xl lg:text-5xl">
-              Courses offered by Top Colleges
+              Courses offered by{' '}
+              <span className="relative inline-block text-[#1D4ED8]">
+                Top Colleges
+                <svg
+                  viewBox="0 0 240 20"
+                  className="absolute -bottom-2 left-0 h-3 w-full"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 15 C65 3, 170 2, 237 8 C170 7, 68 9, 5 18 Z"
+                    fill="#FBBF24"
+                  />
+                </svg>
+              </span>
             </h2>
             <p className="mt-2.5 max-w-2xl text-base text-slate-600 sm:text-lg">
               Choose your preferred degree stream to browse accredited colleges, fee structures, and admission eligibility.
@@ -133,7 +146,6 @@ export function TopCategoriesSection({
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {categoryCards.map((cat, index) => {
             const Icon = cat.icon;
-            const count = colleges.filter((c) => c.type === cat.type).length;
 
             return (
               <button
@@ -151,10 +163,7 @@ export function TopCategoriesSection({
                     decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F2239]/75 via-[#0F2239]/20 to-transparent" />
-                  <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#0F2239] shadow-xs">
-                    {count} {count === 1 ? 'Institution' : 'Institutions'}
-                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F2239]/25 via-transparent to-transparent" />
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">
@@ -173,9 +182,11 @@ export function TopCategoriesSection({
                     {cat.subtitle}
                   </p>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-bold text-[#1D4ED8]">
-                    <span>Explore Colleges</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  <div className="mt-4 flex items-center justify-end border-t border-slate-100 pt-3.5">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] px-4 py-2 text-xs font-bold text-white shadow-sm shadow-blue-600/25 transition-all duration-200 group-hover:from-[#1E40AF] group-hover:to-[#1D4ED8] group-hover:shadow-md group-hover:shadow-blue-600/35">
+                      <span>Explore Colleges</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </span>
                   </div>
                 </div>
               </button>
