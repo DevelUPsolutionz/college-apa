@@ -28,7 +28,7 @@ export function CounsellingGuidanceBanner(_props: CounsellingGuidanceBannerProps
             {/* Stat 2 */}
             <div className="p-3 sm:p-4 border-b md:border-b-0 md:border-r border-white/20">
               <p className="font-display text-xl sm:text-3xl lg:text-4xl font-black text-white">
-                400+
+                1300+
               </p>
               <p className="mt-1 text-xs sm:text-sm font-medium text-blue-100">
                 Accredited Colleges

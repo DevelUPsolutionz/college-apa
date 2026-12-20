@@ -48,8 +48,22 @@ export function StudentFeedbackSection() {
             <MessageSquareQuote className="h-3.5 w-3.5 text-amber-600" />
             <span>Student Feedbacks</span>
           </div>
-          <h2 className="font-display mt-3 text-2xl font-extrabold tracking-tight text-[#0F2239] sm:text-3xl lg:text-4xl">
-            What Our Students Say
+          <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#0F2239] sm:text-4xl lg:text-5xl">
+            What Our{' '}
+            <span className="relative inline-block text-[#1D4ED8]">
+              Students Say
+              <svg
+                viewBox="0 0 240 20"
+                className="absolute -bottom-2 left-0 h-2.5 sm:h-3 w-full"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 15 C65 3, 170 2, 237 8 C170 7, 68 9, 5 18 Z"
+                  fill="#FBBF24"
+                />
+              </svg>
+            </span>
           </h2>
         </div>
 

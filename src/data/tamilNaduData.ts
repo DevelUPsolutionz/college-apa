@@ -1,12 +1,20 @@
 import type { College, CollegeType, Course, ScholarshipItem, Zone } from '../types/admissions';
-import collegeImages from './collegeImages.json';
+import allCollegesData from './allColleges.json';
 import excelImported from './excelImported.json';
 
-const collegeImageMap = collegeImages as Record<string, string>;
+interface ImportedCollegeItem {
+  name: string;
+  district: string;
+  zoneId: string;
+  type: string;
+  location: string;
+  imageUrl?: string;
+}
 
 function getFallbackImageForType(type: CollegeType): string {
   if (type === 'Diploma') return '/colleges/fallback-engineering.webp';
   if (type === 'MBA & MCA') return '/colleges/fallback-deemed-private-university.webp';
+  if (type === 'Education') return '/colleges/fallback-arts-science.webp';
   const slug = type.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   return `/colleges/fallback-${slug}.webp`;
 }
@@ -394,6 +402,34 @@ function buildCoursesForType(type: CollegeType, seedIndex: number): Course[] {
     }));
   }
 
+  if (type === 'Education') {
+    const eduStreams = [
+      'B.Ed — Bachelor of Education',
+      'M.Ed — Master of Education',
+      'D.El.Ed — Diploma in Elementary Education',
+    ];
+    return eduStreams.map((name, idx) => ({
+      id: `edu-${seedIndex}-${idx}`,
+      name,
+      degree: name.split(' — ')[0],
+      department: 'Teacher Education',
+      durationYears: 2,
+      durationLabel: '2 Years (4 Semesters)',
+      eligibility: name.startsWith('D.El.Ed')
+        ? '10+2 Pass (Min. 50%)'
+        : name.startsWith('M.Ed')
+          ? 'B.Ed Degree (Min. 50%)'
+          : 'Any Recognized UG/PG Degree (Min. 50%)',
+      feeStructure: {
+        tuitionFees: { amount: 35000 + tuitionOffset, period: 'per_year' },
+        semesterFees: { amount: 4000, period: 'per_semester', note: 'Teaching practice & exam' },
+        admissionFees: { amount: 5000, period: 'one_time' },
+        otherFees: { amount: 4500, period: 'per_year', label: 'Records & Materials' },
+        hostelFees: { amount: 60000, period: 'per_year' },
+      },
+    }));
+  }
+
   if (type === 'MBA & MCA') {
     const pgStreams = [
       'MBA — Master of Business Administration (Finance / HR / Marketing)',
@@ -442,131 +478,8 @@ function buildCoursesForType(type: CollegeType, seedIndex: number): Course[] {
 
 const accentPalette = ['#0B1F3A', '#0D9488', '#1D4ED8', '#0F766E', '#0369A1'];
 
-const extraCategoryColleges = [
-  // Arts & Science Colleges
-  {
-    name: 'Loyola College (Autonomous)',
-    location: 'Nungambakkam, Chennai-600034',
-    district: 'Chennai',
-    zoneId: 'chennai',
-    type: 'Arts & Science',
-  },
-  {
-    name: 'PSG College of Arts & Science (Autonomous)',
-    location: 'Civil Aerodrome Post, Coimbatore-641014',
-    district: 'Coimbatore',
-    zoneId: 'coimbatore',
-    type: 'Arts & Science',
-  },
-  {
-    name: 'Sri Krishna Arts and Science College (Autonomous)',
-    location: 'Kuniamuthur, Coimbatore-641008',
-    district: 'Coimbatore',
-    zoneId: 'coimbatore',
-    type: 'Arts & Science',
-  },
-  {
-    name: "St. Joseph's College (Autonomous)",
-    location: 'Chatram Bus Stand, Tiruchirappalli-620002',
-    district: 'Tiruchirappalli',
-    zoneId: 'trichy',
-    type: 'Arts & Science',
-  },
-  {
-    name: 'Kongu Arts and Science College (Autonomous)',
-    location: 'Nanjanapuram, Erode-638107',
-    district: 'Erode',
-    zoneId: 'coimbatore',
-    type: 'Arts & Science',
-  },
-  {
-    name: 'AVVM Sri Pushpam College (Autonomous)',
-    location: 'Poondi, Thanjavur-613503',
-    district: 'Thanjavur',
-    zoneId: 'trichy',
-    type: 'Arts & Science',
-  },
-  // Diploma Colleges
-  {
-    name: 'PSG Polytechnic College (Autonomous)',
-    location: 'Peelamedu, Coimbatore-641004',
-    district: 'Coimbatore',
-    zoneId: 'coimbatore',
-    type: 'Diploma',
-  },
-  {
-    name: 'Central Polytechnic College',
-    location: 'Taramani, Chennai-600113',
-    district: 'Chennai',
-    zoneId: 'chennai',
-    type: 'Diploma',
-  },
-  {
-    name: 'Thiagarajar Polytechnic College (Autonomous)',
-    location: 'Junction Main Road, Salem-636005',
-    district: 'Salem',
-    zoneId: 'salem-namakkal',
-    type: 'Diploma',
-  },
-  {
-    name: 'Seshasayee Institute of Technology (Autonomous)',
-    location: 'Ariyamangalam, Tiruchirappalli-620010',
-    district: 'Tiruchirappalli',
-    zoneId: 'trichy',
-    type: 'Diploma',
-  },
-  {
-    name: 'Valivalam Desikar Polytechnic College',
-    location: 'Palpannaicherry, Nagapattinam-611001',
-    district: 'Nagapattinam',
-    zoneId: 'trichy',
-    type: 'Diploma',
-  },
-  // M.B.A & M.C.A Colleges
-  {
-    name: 'Loyola Institute of Business Administration (LIBA)',
-    location: 'Nungambakkam, Chennai-600034',
-    district: 'Chennai',
-    zoneId: 'chennai',
-    type: 'MBA & MCA',
-  },
-  {
-    name: 'PSG Institute of Management',
-    location: 'Peelamedu, Coimbatore-641004',
-    district: 'Coimbatore',
-    zoneId: 'coimbatore',
-    type: 'MBA & MCA',
-  },
-  {
-    name: 'Bharathidasan Institute of Management (BIM)',
-    location: 'BHEL Campus, Tiruchirappalli-620014',
-    district: 'Tiruchirappalli',
-    zoneId: 'trichy',
-    type: 'MBA & MCA',
-  },
-  {
-    name: 'Thiagarajar School of Management (TSM)',
-    location: 'Pamban Swamy Nagar, Thiruparankundram, Madurai-625005',
-    district: 'Madurai',
-    zoneId: 'madurai-tirunelveli',
-    type: 'MBA & MCA',
-  },
-  {
-    name: 'Sona School of Management',
-    location: 'Junction Main Road, Salem-636005',
-    district: 'Salem',
-    zoneId: 'salem-namakkal',
-    type: 'MBA & MCA',
-  },
-];
 
-const rawColleges = [
-  ...excelImported.zonalColleges,
-  ...excelImported.deemedColleges,
-  ...excelImported.paramedicalColleges,
-  ...excelImported.lawAgriArchColleges,
-  ...extraCategoryColleges,
-];
+const rawColleges: ImportedCollegeItem[] = allCollegesData as ImportedCollegeItem[];
 
 const accreditationByType: Record<CollegeType, string> = {
   Engineering: 'Anna University Affiliated',
@@ -578,19 +491,18 @@ const accreditationByType: Record<CollegeType, string> = {
   'Arts & Science': 'NAAC Accredited • State Univ.',
   Diploma: 'DOTE / AICTE Approved',
   'MBA & MCA': 'AICTE / TANCET Approved',
+  Education: 'NCTE / TNTEU Approved',
 };
 
 export const collegesData: College[] = rawColleges.map((item, idx) => {
   const type = item.type as CollegeType;
   const isAuto = item.name.toLowerCase().includes('autonomous');
-  const code = 'code' in item && item.code ? String(item.code) : undefined;
 
   const id = `col-${idx}-${item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32)}`;
   const fallbackImageUrl = getFallbackImageForType(type);
 
   return {
     id,
-    tneaCode: code,
     name: item.name,
     shortName: item.name.split('(')[0].trim(),
     zoneId: getZoneIdForDistrict(item.district, item.location, item.zoneId),
@@ -606,13 +518,13 @@ export const collegesData: College[] = rawColleges.map((item, idx) => {
       : accreditationByType[type],
     shortDescription: `${item.name} in ${item.district} offering accredited ${type.toLowerCase()} programmes with College APA admission & scholarship guidance.`,
     highlights: [
-      code ? `TNEA Code: ${code}` : `${type} Campus`,
+      `${type} Campus`,
       `${item.district} District`,
       'Scholarship Eligible',
     ],
     logoInitials: getInitials(item.name),
     accentHex: accentPalette[idx % accentPalette.length],
-    imageUrl: collegeImageMap[id] || fallbackImageUrl,
+    imageUrl: item.imageUrl || fallbackImageUrl,
     fallbackImageUrl,
     courses: buildCoursesForType(type, idx),
   };

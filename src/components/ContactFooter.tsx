@@ -149,7 +149,7 @@ export function ContactFooter({ onNavigate, onOpenLegal }: ContactFooterProps) {
               </div>
 
               <p className="mt-4 text-sm leading-relaxed text-slate-300">
-                11+ years of trusted admission advisory guiding students across 400+ accredited Engineering, Medical, Paramedical, Agriculture, Law, Arts &amp; Science, and PG institutions in Tamil Nadu.
+                11+ years of trusted admission advisory guiding students across 1300+ accredited Engineering, Medical, Paramedical, Agriculture, Law, Arts &amp; Science, and PG institutions in Tamil Nadu.
               </p>
 
               {/* Govt MSME Trust Badge */}

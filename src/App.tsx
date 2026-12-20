@@ -9,6 +9,7 @@ import { CollegesPageView } from './components/CollegesPageView';
 import { ContactFooter } from './components/ContactFooter';
 import { CounsellingGuidanceBanner } from './components/CounsellingGuidanceBanner';
 import { HeroSection } from './components/HeroSection';
+import { MobileQuickGrid } from './components/MobileQuickGrid';
 import { Navbar } from './components/Navbar';
 import { ScholarshipsSection } from './components/ScholarshipsSection';
 import { StudentFeedbackSection } from './components/StudentFeedbackSection';
@@ -161,6 +162,7 @@ export function App() {
       <main>
         {currentView === 'home' && (
           <>
+            <MobileQuickGrid onNavigate={handleNavigate} />
             <HeroSection
               totalColleges={collegesData.length}
               totalCourses={totalCourses}

@@ -16,8 +16,8 @@ export const agencyConfig: AgencyConfig = {
   pincode: '612703',
   officeHours: 'Mon – Sat, 9:00 AM – 7:00 PM IST',
   socialLinks: {
-    instagram: 'https://instagram.com',
-    linkedin: 'https://linkedin.com',
+    instagram: 'https://www.instagram.com/collegeapa?knvt=MTNkamRhYXlobnlzbg==',
+    linkedin: 'https://in.linkedin.com/in/college-apa-889435455',
     youtube: 'https://youtube.com',
   },
   copyrightYear: new Date().getFullYear(),

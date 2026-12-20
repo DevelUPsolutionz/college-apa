@@ -31,6 +31,10 @@ const collegeTypes: Array<CollegeType | 'All'> = [
   'Law',
   'Agriculture',
   'Architecture',
+  'Arts & Science',
+  'Diploma',
+  'MBA & MCA',
+  'Education',
 ];
 
 export function CollegeDirectory({
@@ -363,7 +367,7 @@ export function CollegeDirectory({
                     onClick={() => setVisibleLimit((prev) => prev + 18)}
                     className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white px-6 py-3 text-sm font-bold text-[#082142] shadow-sm transition-colors hover:bg-amber-50"
                   >
-                    Load More Colleges ({filteredColleges.length - visibleLimit} remaining)
+                    Load More Colleges
                   </button>
                 </div>
               )}

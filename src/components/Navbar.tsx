@@ -84,13 +84,13 @@ export function Navbar({ onNavigate }: NavbarProps) {
           </svg>
         </div>
 
-        <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-4 px-3 py-2.5 sm:px-6 sm:py-3 lg:px-8">
+        <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-center md:justify-between gap-4 px-3 py-2.5 sm:px-6 sm:py-3 lg:px-8">
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            {/* Mobile / Zoomed Menu Button - Left side before logo */}
+            {/* Tablet / Zoomed-Desktop Menu Button (hidden on mobile where the 1st-page grid handles nav) */}
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 xl:hidden transition-colors active:scale-95"
+              className="hidden md:inline-flex xl:hidden h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors active:scale-95"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
             >

@@ -31,7 +31,8 @@ export function AboutAgencySection(_props: AboutAgencySectionProps) {
         <div className="relative h-44 w-44 lg:h-52 lg:w-52">
           {/* Concentric Sky-Blue & Gold Rings (mirrored softly against bottom-left) */}
           <div className="absolute right-4 top-4 h-36 w-36 rounded-full border-2 border-blue-200/75" />
-          <div className="absolute right-8 top-8 h-28 w-28 rounded-full border-2 border-dashed border-amber-400/65 bg-gradient-to-bl from-blue-50/95 via-sky-50/80 to-white shadow-xs" />
+          <div className="absolute right-8 top-8 h-28 w-28 rounded-full bg-gradient-to-bl from-blue-50/95 via-sky-50/80 to-white shadow-xs" />
+          <div className="absolute right-8 top-8 h-28 w-28 rounded-full border-2 border-dashed border-amber-400/65 animate-[spin_18s_linear_infinite]" />
 
           {/* Royal-Navy & Gold Floating Graduation Crest */}
           <div className="absolute right-14 top-14 flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-amber-300/85 bg-gradient-to-br from-[#071D49] to-[#1D4ED8] text-amber-300 shadow-lg shadow-blue-900/20 rotate-6">
@@ -63,7 +64,8 @@ export function AboutAgencySection(_props: AboutAgencySectionProps) {
 
           {/* Concentric Gold & Blue Rings */}
           <div className="absolute left-6 bottom-6 h-32 w-32 rounded-full border-2 border-blue-200/70" />
-          <div className="absolute left-10 bottom-10 h-24 w-24 rounded-full border-2 border-dashed border-amber-400/65 bg-gradient-to-tr from-amber-50/90 to-blue-50/80 shadow-sm backdrop-blur-xs" />
+          <div className="absolute left-10 bottom-10 h-24 w-24 rounded-full bg-gradient-to-tr from-amber-50/90 to-blue-50/80 shadow-sm backdrop-blur-xs" />
+          <div className="absolute left-10 bottom-10 h-24 w-24 rounded-full border-2 border-dashed border-amber-400/65 animate-[spin_18s_linear_infinite] [animation-direction:reverse]" />
 
           {/* Floating Award Emblem */}
           <div className="absolute left-14 bottom-14 flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-200/90 bg-white/95 shadow-lg shadow-amber-900/10 -rotate-6">
@@ -118,7 +120,7 @@ export function AboutAgencySection(_props: AboutAgencySectionProps) {
               </div>
               <div>
                 <h4 className="font-display text-sm font-bold text-[#0F2239]">
-                  400+ Colleges &amp; Deemed Varsities
+                  1300+ Colleges &amp; Deemed Varsities
                 </h4>
                 <p className="mt-0.5 text-xs text-slate-600">
                   Engineering, Medical, Agriculture, Law, Arts &amp; Paramedical coverage.

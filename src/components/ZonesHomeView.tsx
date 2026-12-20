@@ -48,6 +48,18 @@ export function ZonesHomeView({
         aria-hidden="true"
       />
 
+      {/* Real Geographically Accurate Tamil Nadu Map Silhouette in Top-Right Background */}
+      <div
+        className="pointer-events-none hidden sm:block absolute right-6 top-2 lg:right-12 lg:top-1 z-0 select-none"
+        aria-hidden="true"
+      >
+        <img
+          src="/tamilnadu-map.webp"
+          alt=""
+          className="h-44 w-44 lg:h-56 lg:w-56 object-contain opacity-45"
+        />
+      </div>
+
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-8 md:flex-row md:items-end">

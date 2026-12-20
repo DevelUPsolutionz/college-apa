@@ -30,7 +30,7 @@ export function HeroSection(_props: HeroSectionProps) {
         />
         {/* Deep royal-to-electric blue gradient strictly on the left side so students stay bright */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#03154A] via-[#08349A]/92 md:via-[#08349A]/72 via-[42%] to-transparent to-[67%]"
+          className="absolute inset-0 bg-gradient-to-r from-[#041852] via-[#0A42B5]/92 md:via-[#08349A]/72 via-[42%] to-[#1D6BF3] md:to-transparent md:to-[67%]"
           aria-hidden="true"
         />
         {/* Electric blue radial glow behind the center transition */}
@@ -67,7 +67,7 @@ export function HeroSection(_props: HeroSectionProps) {
         initial={{ opacity: 0, x: -12, y: 12 }}
         animate={{ opacity: 1, x: 0, y: 0 }}
         transition={{ duration: 0.7, delay: 0.25 }}
-        className="pointer-events-none hidden md:block absolute left-[45%] lg:left-[47%] top-[10%] lg:top-[11%] z-20"
+        className="pointer-events-none block absolute right-2 top-5 scale-[0.78] origin-top-right md:right-auto md:left-[45%] lg:left-[47%] md:top-[10%] lg:top-[11%] md:scale-100 z-20"
         aria-hidden="true"
       >
         <svg
@@ -209,7 +209,7 @@ export function HeroSection(_props: HeroSectionProps) {
 
             {/* Subtitle */}
             <p className="mt-7 max-w-xl text-sm sm:text-base lg:text-[1.0625rem] leading-relaxed text-blue-50/95">
-              Explore 400+ verified Engineering, Medical, Paramedical, Law, and
+              Explore 1300+ verified Engineering, Medical, Paramedical, Law, and
               Agriculture colleges across Tamil Nadu. Get expert guidance and
               secure your seat with confidence.
             </p>
