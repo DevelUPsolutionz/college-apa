@@ -39,6 +39,56 @@ const collegeTypes: Array<CollegeType | 'All'> = [
   'Education',
 ];
 
+const ZONE_DISTRICT_ORDER: Record<string, string[]> = {
+  coimbatore: ['Coimbatore', 'Tiruppur', 'Erode', 'Karur', 'Nilgiris'],
+  chennai: [
+    'Chennai',
+    'Chengalpattu',
+    'Chennai & Chengalpattu',
+    'Kancheepuram',
+    'Thiruvallur',
+    'Ranipet',
+    'Vellore',
+  ],
+  trichy: [
+    'Trichy',
+    'Perambalur',
+    'Thanjavur',
+    'Tiruvarur',
+    'Nagapattinam',
+    'Mayiladuthurai',
+    'Pudukottai',
+  ],
+  'salem-namakkal': ['Salem', 'Namakkal', 'Dharmapuri', 'Krishnagiri'],
+  villupuram: [
+    'Villupuram',
+    'Kallakurichi',
+    'Cuddalore',
+    'Ariyalur',
+    'Thirupattur',
+    'Thiruvannamalai',
+  ],
+  'madurai-tirunelveli': [
+    'Madurai',
+    'Dindigul',
+    'Theni',
+    'Sivaganga',
+    'Ramanathapuram',
+    'Virudhunagar',
+    'Tirunelveli',
+    'Tenkasi',
+    'Thoothukudi',
+    'Kanniyakumari',
+  ],
+};
+
+function getDistrictRank(zoneId: string, district: string): number {
+  const order = ZONE_DISTRICT_ORDER[zoneId];
+  if (!order) return 999;
+  const idx = order.findIndex((d) => d.toLowerCase() === district.toLowerCase());
+  return idx === -1 ? 999 : idx;
+}
+
 export function CollegesPageView({
   zones,
   colleges,
@@ -63,7 +113,13 @@ export function CollegesPageView({
 
   const zoneColleges = useMemo(() => {
     if (!selectedZoneId) return colleges;
-    return colleges.filter((c) => c.zoneId === selectedZoneId);
+    return colleges
+      .filter((c) => c.zoneId === selectedZoneId)
+      .sort(
+        (a, b) =>
+          getDistrictRank(selectedZoneId, a.district) -
+          getDistrictRank(selectedZoneId, b.district)
+      );
   }, [colleges, selectedZoneId]);
 
   const filteredColleges = useMemo(() => {
